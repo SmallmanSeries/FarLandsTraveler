@@ -18,4 +18,5 @@ public class FLTFeatures {
     public static final DeferredHolder<Feature<? extends FeatureConfiguration>, Feature<StackedTreeConfiguration>> STACKED_TREE = FEATURES.register("stacked_tree", () -> new StackedTreeFeature(StackedTreeConfiguration.CODEC));
     public static final DeferredHolder<Feature<? extends FeatureConfiguration>, Feature<SimpleBlockConfiguration>> FLOATING_PLANT = FEATURES.register("floating_plant", () -> new FloatingPlantFeature(SimpleBlockConfiguration.CODEC));
     public static final DeferredHolder<Feature<? extends FeatureConfiguration>, Feature<SkyIslandConfiguration>> SKY_ISLAND = FEATURES.register("sky_island", () -> new SkyIslandFeature(SkyIslandConfiguration.CODEC));
+    public static final DeferredHolder<Feature<? extends FeatureConfiguration>, Feature<SpikeConfiguration>> SPIKE = FEATURES.register("spike", () -> new SpikeFeature(SpikeConfiguration.CODEC));
 }
