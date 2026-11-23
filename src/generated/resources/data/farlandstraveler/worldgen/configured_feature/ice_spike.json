@@ -1,0 +1,23 @@
+{
+  "type": "farlandstraveler:spike",
+  "config": {
+    "can_place_on": {
+      "type": "minecraft:solid"
+    },
+    "can_replace": {
+      "type": "minecraft:replaceable"
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "max_inclusive": 44,
+      "min_inclusive": 24
+    },
+    "state": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:packed_ice"
+      }
+    },
+    "width_factor": 0.14
+  }
+}

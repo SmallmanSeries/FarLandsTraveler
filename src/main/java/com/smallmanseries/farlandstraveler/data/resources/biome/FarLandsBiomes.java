@@ -468,6 +468,44 @@ public class FarLandsBiomes {
                 .build();
     }
 
+    // 冰原沙漠 / 冻结沙漠（靠frozen参数区分）
+    // 远古版本存在但无法正常生成的一种生物群系，温度与雪原一致、湿度与沙漠一致。
+    // 地表方块（沙子 / 砂岩）由材料规则注入负责，本方法只管生物群系本身。
+    // 冻结沙漠在此基础上多两样东西：罕见的高冰刺，以及“卡顿”机制
+    // （卡顿完全在客户端模拟：进群系就冻结，只靠服务端每秒的强制同步向前跳变，见 FreezingDesertClientEffects；降雪走天气渲染器）。
+    public static Biome iceDesert(HolderGetter<PlacedFeature> placedFeatures, HolderGetter<ConfiguredWorldCarver<?>> carvers, boolean frozen) {
+        MobSpawnSettings.Builder mobs = new MobSpawnSettings.Builder();
+        BiomeGenerationSettings.Builder generation = new BiomeGenerationSettings.Builder(placedFeatures, carvers);
+
+        // 不添加岩浆涌泉
+        generation.addFeature(GenerationStep.Decoration.FLUID_SPRINGS, MiscOverworldPlacements.SPRING_WATER);
+
+        // 化石必须在刷怪房前面，否则会冲突
+        BiomeDefaultFeatures.addFossilDecoration(generation);
+        // globalOverworldGeneration 里已经带了 addSurfaceFreezing：地表自动铺雪、水面自动结冰
+        globalOverworldGeneration(generation);
+
+        // 生物设置与雪原一致
+        mobs.creatureGenerationProbability(0.07F);
+        BiomeDefaultFeatures.snowySpawns(mobs, false);
+        BiomeDefaultFeatures.addDefaultOres(generation);
+        BiomeDefaultFeatures.addDefaultSoftDisks(generation);
+
+        // 沙漠的植被，不添加枯草和枯萎的灌木，以模拟旧版本“光秃秃”的感觉
+        BiomeDefaultFeatures.addDesertExtraVegetation(generation);
+
+        if (frozen) {
+            generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, FLTPlacedFeatures.FREEZING_DESERT_ICE_SPIKE);
+        }
+
+        // 温度与雪原一致（0.0，下雨变下雪）、湿度与沙漠一致（0.0）
+        return baseBiome(0.0F, 0.0F)
+                .setAttribute(EnvironmentAttributes.BACKGROUND_MUSIC, new BackgroundMusic(FLTMusics.createMusic(FLTSoundEvents.MUSIC_FAR_LANDS_UNIVERSAL)))
+                .mobSpawnSettings(mobs.build())
+                .generationSettings(generation.build())
+                .build();
+    }
+
     // 遥远之地
 
     // 边缘之地

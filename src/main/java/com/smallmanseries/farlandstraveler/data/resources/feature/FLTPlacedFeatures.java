@@ -103,6 +103,9 @@ public class FLTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> FLOWER_LANDS_TREES = createKey("flower_lands_trees");
     public static final ResourceKey<PlacedFeature> FLOWER_LANDS_FLOWERS = createKey("flower_lands_flowers");
 
+    // 冰原沙漠 / 冻结沙漠
+    public static final ResourceKey<PlacedFeature> FREEZING_DESERT_ICE_SPIKE = createKey("freezing_desert_ice_spike");
+
     public static ResourceKey<PlacedFeature> createKey(String name) {
         return ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(FarLandsTraveler.MODID, name));
     }
@@ -178,6 +181,9 @@ public class FLTPlacedFeatures {
         Holder<ConfiguredFeature<?, ?>> flowerLandsTrees = configuredFeatures.getOrThrow(FLTConfiguredFeatures.FLOWER_LANDS_TREES);
         // 花毯直接复用原版繁花森林的花配置：它按噪声给出花的种类，正是骨粉在繁花森林里长出来的那种渐变分布
         Holder<ConfiguredFeature<?, ?>> flowerFlowerForest = configuredFeatures.getOrThrow(VegetationFeatures.FLOWER_FLOWER_FOREST);
+
+        // 冰原沙漠 / 冻结沙漠
+        Holder<ConfiguredFeature<?, ?>> iceSpike = configuredFeatures.getOrThrow(FLTConfiguredFeatures.ICE_SPIKE);
 
 
         PlacementUtils.register(
@@ -622,6 +628,18 @@ public class FLTPlacedFeatures {
                 flowerFlowerForest,
                 EveryColumnPlacement.of(Heightmap.Types.WORLD_SURFACE_WG),
                 BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE),
+                BiomeFilter.biome()
+        );
+
+        // 冰原沙漠 / 冻结沙漠 --------------------------
+        // 冻结沙漠的高冰刺：罕见，但一出现就是二十几到四十几格高
+        PlacementUtils.register(
+                context,
+                FREEZING_DESERT_ICE_SPIKE,
+                iceSpike,
+                RarityFilter.onAverageOnceEvery(32),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome()
         );
 

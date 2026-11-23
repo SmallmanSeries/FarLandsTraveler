@@ -215,7 +215,9 @@
             "farlandstraveler:starlit_plains",
             "farlandstraveler:leafless_forest",
             "farlandstraveler:sky_reaching_forest",
-            "farlandstraveler:flower_lands"
+            "farlandstraveler:flower_lands",
+            "farlandstraveler:ice_desert",
+            "farlandstraveler:freezing_desert"
           ]
         }
       }

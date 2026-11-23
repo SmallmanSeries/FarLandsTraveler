@@ -5,6 +5,7 @@ import com.smallmanseries.farlandstraveler.FarLandsTraveler;
 import com.smallmanseries.farlandstraveler.common.block.FLTBlocks;
 import com.smallmanseries.farlandstraveler.common.worldgen.features.FLTFeatures;
 import com.smallmanseries.farlandstraveler.common.worldgen.features.configurations.*;
+import com.smallmanseries.farlandstraveler.common.worldgen.features.configurations.SpikeConfiguration;
 import com.smallmanseries.farlandstraveler.common.worldgen.features.foliageplacers.AtlasFoliagePlacer;
 import com.smallmanseries.farlandstraveler.common.worldgen.features.trunkplacers.AtlasTrunkPlacer;
 import net.minecraft.core.Direction;
@@ -116,6 +117,9 @@ public class FLTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> FANCY_BLOOM_BOLDER_TREE = createKey("fancy_bloom_bolder_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FLOWER_LANDS_NORMAL_TREES = createKey("flower_lands_normal_trees");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FLOWER_LANDS_TREES = createKey("flower_lands_trees");
+
+    // 冰原沙漠 / 冻结沙漠
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ICE_SPIKE = createKey("ice_spike");
 
     private static ResourceKey<ConfiguredFeature<?, ?>> createKey(String name) {
         return ResourceKey.create(Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath(FarLandsTraveler.MODID, name));
@@ -811,6 +815,21 @@ public class FLTConfiguredFeatures {
                                 new WeightedPlacedFeature(fancyBloomBolderTree, 0.08F)
                         ),
                         flowerLandsNormalTrees
+                )
+        );
+
+        // 冰原沙漠 / 冻结沙漠 --------------------------
+        // 冰刺，罕见生成与冻结沙漠的巨型尖刺地物
+        FeatureUtils.register(
+                context,
+                ICE_SPIKE,
+                FLTFeatures.SPIKE.get(),
+                new SpikeConfiguration(
+                        BlockStateProvider.simple(Blocks.PACKED_ICE),
+                        BlockPredicate.solid(),
+                        BlockPredicate.replaceable(),
+                        UniformInt.of(24, 44),
+                        0.14F
                 )
         );
 
