@@ -14,6 +14,7 @@ public class FLTTags {
         public static final TagKey<Item> ANVIL_SQUASHABLE = createTag("anvil_squashable"); // 铁砧可以砸到的物品，一般是用于铁砧合成的（比如原始末影核心）
         public static final TagKey<Item> ILLUSION_EFFECT_NO_EFFECT = createTag("illusion_effect_no_effect"); // 手持打上此标签的物品可以与假区块中的方块正常交互
         public static final TagKey<Item> ILLUSION_EFFECT_IMMUNE = createTag("illusion_effect_immune"); // 生物穿戴打上此标签的物品后，将免疫假区块
+        public static final TagKey<Item> FREEZING_DESERT_PROTECTION = createTag("freezing_desert_protection"); // 背包里有打上此标签的物品时，客户端不会被冻结沙漠冻结
 
         private static TagKey<Item> createTag(String name) {
             return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(FarLandsTraveler.MODID, name));

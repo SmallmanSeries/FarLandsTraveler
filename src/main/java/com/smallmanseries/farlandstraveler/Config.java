@@ -94,6 +94,12 @@ public class Config {
             .comment("Prevent the piston in fake chunks from functioning properly")
             .define("fc_disable_piston_behavior", true);
 
+    public static final ModConfigSpec.DoubleValue FREEZING_DESERT_SYNC_FAILURE_CHANCE = BUILDER
+            .comment("The chance that a forced sync fails for a player standing in the Freezing Desert")
+            .comment("Stutters are simulated on the client, so this value is read from the local config")
+            .comment("0 = the client catches up once per second, 1 = the client never catches up")
+            .defineInRange("freezing_desert_sync_failure_chance", 0.8, 0.0, 1.0);
+
     // 【实验性设置】
     public static final ModConfigSpec.BooleanValue ENABLE_FAR_LANDS = BUILDER
             .comment("Enable noises to overflow and create the Far Lands")

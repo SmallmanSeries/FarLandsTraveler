@@ -29,6 +29,9 @@ public class FLTItemTagGen extends ItemTagsProvider {
         this.tag(FLTTags.Items.ILLUSION_EFFECT_IMMUNE).add(
                 Items.TURTLE_HELMET // 测试用占位符
         );
+        this.tag(FLTTags.Items.FREEZING_DESERT_PROTECTION).add(
+                FLTItems.TEST_ITEM.get() // 测试用占位符
+        );
 
     }
 }
