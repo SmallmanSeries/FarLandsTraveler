@@ -50,6 +50,9 @@ public class FLTStructureData {
     public static final ResourceKey<Structure> HEROBRINE_PYRAMID = createKey("ruins/herobrine_pyramid");
     public static final ResourceKey<Structure> HEROBRINE_MINESHAFT = createKey("ruins/herobrine_mineshaft");
 
+    // 下界塔：绯红石林里的远古遗迹，固定生成在世界底部往上 5 格
+    public static final ResourceKey<Structure> NETHER_TOWER = createKey("nether_tower");
+
     private static ResourceKey<Structure> createKey(String name) {
         return ResourceKey.create(Registries.STRUCTURE, Identifier.fromNamespaceAndPath(FarLandsTraveler.MODID, name));
     }
@@ -223,6 +226,29 @@ public class FLTStructureData {
                         ConstantHeight.of(VerticalAnchor.absolute(0)),
                         true,
                         Optional.of(Heightmap.Types.WORLD_SURFACE_WG),
+                        new JigsawStructure.MaxDistance(6),
+                        List.of(),
+                        JigsawStructure.DEFAULT_DIMENSION_PADDING,
+                        JigsawStructure.DEFAULT_LIQUID_SETTINGS
+                )
+        );
+
+        // 下界塔
+        // 单块模板（17x34x17），没有拼接口，也不需要投影到地表高度：
+        // 起点高度用 above_bottom(5)，即“世界底部往上 5 格”，换过世界高度也能跟着贴底。
+        context.register(
+                NETHER_TOWER,
+                new JigsawStructure(
+                        new Structure.StructureSettings.Builder(biomes.getOrThrow(FLTTags.Biomes.HAS_STRUCTURE_NETHER_TOWER))
+                                .generationStep(GenerationStep.Decoration.UNDERGROUND_STRUCTURES)
+                                .terrainAdapation(TerrainAdjustment.NONE)
+                                .build(),
+                        templates.getOrThrow(NetherTowerPools.NETHER_TOWER),
+                        Optional.empty(),
+                        1,
+                        ConstantHeight.of(VerticalAnchor.aboveBottom(5)),
+                        true,
+                        Optional.empty(),
                         new JigsawStructure.MaxDistance(6),
                         List.of(),
                         JigsawStructure.DEFAULT_DIMENSION_PADDING,

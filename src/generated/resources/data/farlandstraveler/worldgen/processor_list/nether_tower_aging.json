@@ -1,0 +1,9 @@
+{
+  "processors": [
+    {
+      "integrity": 0.64,
+      "processor_type": "minecraft:block_rot",
+      "rottable_blocks": "#minecraft:base_stone_nether"
+    }
+  ]
+}

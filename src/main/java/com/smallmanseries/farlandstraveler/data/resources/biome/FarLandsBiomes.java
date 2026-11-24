@@ -506,6 +506,46 @@ public class FarLandsBiomes {
                 .build();
     }
 
+    // 绯红石林
+    // 洞穴生物群系，天花板与地板大量长出发光的黑曜石晶簇，更深的地方还埋着旧日的下界塔。
+    // 只在洞里生成任何东西，地表部分交给所在的地表群系。
+    public static Biome crimsonStoneForest(HolderGetter<PlacedFeature> placedFeatures, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        MobSpawnSettings.Builder mobs = new MobSpawnSettings.Builder();
+        BiomeGenerationSettings.Builder generation = new BiomeGenerationSettings.Builder(placedFeatures, carvers);
+
+        // 按地下规格生成地物，如矿石、软盘、涌泉、刷怪房，不加任何地表植被
+        addFarCarversAndLakes(generation);
+        BiomeDefaultFeatures.addDefaultCrystalFormations(generation);
+        BiomeDefaultFeatures.addDefaultMonsterRoom(generation);
+        BiomeDefaultFeatures.addDefaultUndergroundVariety(generation);
+        BiomeDefaultFeatures.addDefaultOres(generation);
+        BiomeDefaultFeatures.addDefaultSoftDisks(generation);
+        BiomeDefaultFeatures.addDefaultSprings(generation);
+
+        // 晶簇：地板向上、天花板向下，都放在地下装饰阶段
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, FLTPlacedFeatures.CRIMSON_STONE_FLOOR_CRYSTALS);
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, FLTPlacedFeatures.CRIMSON_STONE_CEILING_CRYSTALS);
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, FLTPlacedFeatures.CRIMSON_STONE_SINGLE_CRYSTAL);
+
+
+        // 洞穴生物群系的生物设置
+        BiomeDefaultFeatures.caveSpawns(mobs);
+        BiomeDefaultFeatures.monsters(mobs, 100, 25, 100, 100, false);
+        mobs.creatureGenerationProbability(0.0F);
+
+        // 绯红的配色
+        return baseBiome(0.8F, 0.4F)
+                .setAttribute(EnvironmentAttributes.BACKGROUND_MUSIC, new BackgroundMusic(FLTMusics.createMusic(FLTSoundEvents.MUSIC_FAR_LANDS_UNIVERSAL)))
+                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 0xFF120707)
+                .specialEffects(new BiomeSpecialEffects.Builder()
+                        .waterColor(0x8F4444)
+                        .grassColorOverride(0x6B332B)
+                        .build())
+                .mobSpawnSettings(mobs.build())
+                .generationSettings(generation.build())
+                .build();
+    }
+
     // 遥远之地
 
     // 边缘之地

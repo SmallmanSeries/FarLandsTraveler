@@ -40,10 +40,7 @@ import net.minecraft.world.level.levelgen.feature.treedecorators.*;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.FancyTrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
-import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
-import net.minecraft.world.level.levelgen.placement.CountPlacement;
-import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.minecraft.world.level.levelgen.placement.RandomOffsetPlacement;
+import net.minecraft.world.level.levelgen.placement.*;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
@@ -120,6 +117,11 @@ public class FLTConfiguredFeatures {
 
     // 冰原沙漠 / 冻结沙漠
     public static final ResourceKey<ConfiguredFeature<?, ?>> ICE_SPIKE = createKey("ice_spike");
+
+    // 绯红石林：发光的黑曜石晶体（地面向上、天花板向下）
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CRIMSON_STONE_FLOOR_CRYSTALS = createKey("crimson_stone_floor_crystals");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CRIMSON_STONE_CEILING_CRYSTALS = createKey("crimson_stone_ceiling_crystals");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CRIMSON_STONE_SINGLE_CRYSTAL = createKey("crimson_stone_single_crystal");
 
     private static ResourceKey<ConfiguredFeature<?, ?>> createKey(String name) {
         return ResourceKey.create(Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath(FarLandsTraveler.MODID, name));
@@ -830,6 +832,83 @@ public class FLTConfiguredFeatures {
                         BlockPredicate.replaceable(),
                         UniformInt.of(24, 44),
                         0.14F
+                )
+        );
+
+        // 绯红石林 --------------------------
+        // 晶簇：中心高、外圈矮的一簇发光的黑曜石柱，根部把地形换成下界岩
+        BlockStateProvider crystalBlock = RuleBasedStateProvider
+                .builder(BlockStateProvider.simple(FLTBlocks.GLOWING_OBSIDIAN.get()))
+                .ifTrueThenProvide(BlockPredicate.matchesBlocks(Blocks.WATER), Blocks.OBSIDIAN)
+                .build();
+        BlockStateProvider crystalBase = BlockStateProvider.simple(Blocks.NETHERRACK);
+
+        // 地板晶簇
+        FeatureUtils.register(
+                context,
+                CRIMSON_STONE_FLOOR_CRYSTALS,
+                FLTFeatures.CRYSTAL_CLUSTER.get(),
+                new CrystalClusterConfiguration(
+                        crystalBlock,
+                        crystalBase,
+                        Direction.UP,
+                        UniformInt.of(4, 6),
+                        UniformInt.of(5, 7),
+                        UniformInt.of(1, 2),
+                        0.3F,
+                        UniformInt.of(4, 6),
+                        UniformInt.of(1, 2)
+                )
+        );
+
+        // 天花板晶簇：与地板的同一套参数，整体倒挂
+        FeatureUtils.register(
+                context,
+                CRIMSON_STONE_CEILING_CRYSTALS,
+                FLTFeatures.CRYSTAL_CLUSTER.get(),
+                new CrystalClusterConfiguration(
+                        crystalBlock,
+                        crystalBase,
+                        Direction.DOWN,
+                        UniformInt.of(4, 6),
+                        UniformInt.of(5, 7),
+                        UniformInt.of(1, 2),
+                        0.3F,
+                        UniformInt.of(4, 6),
+                        UniformInt.of(1, 2)
+                )
+        );
+
+        // 单独的一根晶柱
+        FeatureUtils.register(
+                context,
+                CRIMSON_STONE_SINGLE_CRYSTAL,
+                Feature.SIMPLE_RANDOM_SELECTOR,
+                new SimpleRandomFeatureConfiguration(
+                        HolderSet.direct(
+                                PlacementUtils.inlinePlaced(
+                                        Feature.BLOCK_COLUMN,
+                                        new BlockColumnConfiguration(
+                                                List.of(BlockColumnConfiguration.layer(UniformInt.of(1, 5), crystalBlock)),
+                                                Direction.DOWN,
+                                                BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE,
+                                                false
+                                        ),
+                                        EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE, 12),
+                                        RandomOffsetPlacement.vertical(ConstantInt.of(-1))
+                                ),
+                                PlacementUtils.inlinePlaced(
+                                        Feature.BLOCK_COLUMN,
+                                        new BlockColumnConfiguration(
+                                                List.of(BlockColumnConfiguration.layer(UniformInt.of(1, 5), crystalBlock)),
+                                                Direction.UP,
+                                                BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE,
+                                                false
+                                        ),
+                                        EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE, 12),
+                                        RandomOffsetPlacement.vertical(ConstantInt.of(1))
+                                )
+                        )
                 )
         );
 

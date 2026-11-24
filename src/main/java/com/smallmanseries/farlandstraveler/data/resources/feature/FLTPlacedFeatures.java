@@ -15,10 +15,7 @@ import net.minecraft.data.worldgen.features.VegetationFeatures;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.util.valueproviders.BiasedToBottomInt;
-import net.minecraft.util.valueproviders.ClampedInt;
-import net.minecraft.util.valueproviders.ConstantInt;
-import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.util.valueproviders.*;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
@@ -105,6 +102,11 @@ public class FLTPlacedFeatures {
 
     // 冰原沙漠 / 冻结沙漠
     public static final ResourceKey<PlacedFeature> FREEZING_DESERT_ICE_SPIKE = createKey("freezing_desert_ice_spike");
+
+    // 绯红石林：发光的黑曜石晶体（地面向上、天花板向下）
+    public static final ResourceKey<PlacedFeature> CRIMSON_STONE_FLOOR_CRYSTALS = createKey("crimson_stone_floor_crystals");
+    public static final ResourceKey<PlacedFeature> CRIMSON_STONE_CEILING_CRYSTALS = createKey("crimson_stone_ceiling_crystals");
+    public static final ResourceKey<PlacedFeature> CRIMSON_STONE_SINGLE_CRYSTAL = createKey("crimson_stone_single_crystal");
 
     public static ResourceKey<PlacedFeature> createKey(String name) {
         return ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(FarLandsTraveler.MODID, name));
@@ -640,6 +642,59 @@ public class FLTPlacedFeatures {
                 RarityFilter.onAverageOnceEvery(32),
                 InSquarePlacement.spread(),
                 PlacementUtils.HEIGHTMAP,
+                BiomeFilter.biome()
+        );
+
+        // 绯红石林 --------------------------
+        // 晶体只长在洞里，所以不按地表高度图定位。
+        Holder<ConfiguredFeature<?, ?>> crimsonCrystalFloor = configuredFeatures.getOrThrow(FLTConfiguredFeatures.CRIMSON_STONE_FLOOR_CRYSTALS);
+        Holder<ConfiguredFeature<?, ?>> crimsonCrystalCeiling = configuredFeatures.getOrThrow(FLTConfiguredFeatures.CRIMSON_STONE_CEILING_CRYSTALS);
+        Holder<ConfiguredFeature<?, ?>> crimsonCrystalSingle = configuredFeatures.getOrThrow(FLTConfiguredFeatures.CRIMSON_STONE_SINGLE_CRYSTAL);
+
+        PlacementUtils.register(
+                context,
+                CRIMSON_STONE_FLOOR_CRYSTALS,
+                crimsonCrystalFloor,
+                // 一次就是整簇，所以次数比单根柱子时少得多
+                CountPlacement.of(16),
+                InSquarePlacement.spread(),
+                PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
+                // 如果当前为实心则向上找最近的一格空气
+                EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE, 32),
+                // 如果当前为空气/水则往下找地板
+                EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE, 16),
+                // 往上挪到地板正上方那一格
+                OffsetPlacement.of(ConstantInt.of(1)),
+                BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE),
+                BiomeFilter.biome()
+        );
+
+        PlacementUtils.register(
+                context,
+                CRIMSON_STONE_CEILING_CRYSTALS,
+                crimsonCrystalCeiling,
+                CountPlacement.of(UniformInt.of(8, 12)),
+                InSquarePlacement.spread(),
+                PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
+                // 如果当前为实心则向下找最近的一格空气
+                EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE, 32),
+                // 如果当前为空气/水则往上找天花板
+                EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE, 16),
+                // 往下挪到天花板正下方那一格
+                OffsetPlacement.of(ConstantInt.of(-1)),
+                BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE),
+                BiomeFilter.biome()
+        );
+
+        PlacementUtils.register(
+                context,
+                CRIMSON_STONE_SINGLE_CRYSTAL,
+                crimsonCrystalSingle,
+                CountPlacement.of(UniformInt.of(32, 64)),
+                InSquarePlacement.spread(),
+                PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
+                CountPlacement.of(UniformInt.of(1, 5)),
+                RandomOffsetPlacement.of(ClampedNormalInt.of(0.0F, 3.0F, -10, 10), ClampedNormalInt.of(0.0F, 0.6F, -2, 2)),
                 BiomeFilter.biome()
         );
 

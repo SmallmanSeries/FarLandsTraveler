@@ -29,6 +29,7 @@ public class FLTStructureSets {
     public static final ResourceKey<StructureSet> EXPLORER_BASES_UNDERGROUND = createKey("explorer_bases_underground");
     public static final ResourceKey<StructureSet> FLYING_HOUSES = createKey("flying_houses");
     public static final ResourceKey<StructureSet> RUINS_NORMAL = createKey("ruins_normal");
+    public static final ResourceKey<StructureSet> NETHER_TOWER = createKey("nether_tower");
 
     private static ResourceKey<StructureSet> createKey(String name) {
         return ResourceKey.create(Registries.STRUCTURE_SET, Identifier.fromNamespaceAndPath(FarLandsTraveler.MODID, name));
@@ -96,6 +97,13 @@ public class FLTStructureSets {
                         StructureSet.entry(structures.getOrThrow(FLTStructureData.HEROBRINE_MINESHAFT), 8)
                 ),
                 new RandomSpreadStructurePlacement(16, 6, RandomSpreadType.LINEAR, 29999983)
+        ));
+
+        context.register(NETHER_TOWER, new StructureSet(
+                List.of(
+                        StructureSet.entry(structures.getOrThrow(FLTStructureData.NETHER_TOWER))
+                ),
+                new RandomSpreadStructurePlacement(24, 8, RandomSpreadType.LINEAR, 12550836)
         ));
     }
 }

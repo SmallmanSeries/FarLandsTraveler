@@ -28,5 +28,6 @@ public class FLTTemplatePools {
 
         ExplorerBasePools.bootstrap(context);
         FlyingHousePools.bootstrap(context);
+        NetherTowerPools.bootstrap(context);
     }
 }

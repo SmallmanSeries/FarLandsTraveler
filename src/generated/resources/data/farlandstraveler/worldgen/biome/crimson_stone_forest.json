@@ -8,16 +8,19 @@
         "sound": "farlandstraveler:music.far_lands.universal"
       }
     },
-    "minecraft:visual/sky_color": "#78a7ff"
+    "minecraft:visual/sky_color": "#78a7ff",
+    "minecraft:visual/water_fog_color": "#120707"
   },
   "carvers": [
     "farlandstraveler:far_lands_cave",
     "farlandstraveler:far_lands_cave_extra",
     "farlandstraveler:far_lands_canyon"
   ],
+  "creature_spawn_probability": 0.0,
   "downfall": 0.4,
   "effects": {
-    "water_color": "#3f76e4"
+    "grass_color": "#6b332b",
+    "water_color": "#8f4444"
   },
   "features": [
     [],
@@ -65,26 +68,17 @@
       "minecraft:disk_clay",
       "minecraft:disk_gravel"
     ],
-    [],
+    [
+      "farlandstraveler:crimson_stone_floor_crystals",
+      "farlandstraveler:crimson_stone_ceiling_crystals",
+      "farlandstraveler:crimson_stone_single_crystal"
+    ],
     [
       "minecraft:spring_water",
       "minecraft:spring_lava"
     ],
     [
-      "minecraft:glow_lichen",
-      "minecraft:patch_tall_grass_2",
-      "minecraft:patch_bush",
-      "minecraft:trees_plains",
-      "farlandstraveler:flower_far_lands_plains",
-      "minecraft:patch_grass_plain",
-      "minecraft:brown_mushroom_normal",
-      "minecraft:red_mushroom_normal",
-      "minecraft:patch_pumpkin",
-      "minecraft:patch_sugar_cane",
-      "minecraft:patch_firefly_bush_near_water"
-    ],
-    [
-      "minecraft:freeze_top_layer"
+      "minecraft:glow_lichen"
     ]
   ],
   "has_precipitation": true,
@@ -99,44 +93,7 @@
       }
     ],
     "axolotls": [],
-    "creature": [
-      {
-        "type": "minecraft:sheep",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 12
-      },
-      {
-        "type": "minecraft:pig",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 10
-      },
-      {
-        "type": "minecraft:chicken",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 10
-      },
-      {
-        "type": "minecraft:cow",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 8
-      },
-      {
-        "type": "minecraft:horse",
-        "maxCount": 6,
-        "minCount": 2,
-        "weight": 5
-      },
-      {
-        "type": "minecraft:donkey",
-        "maxCount": 3,
-        "minCount": 1,
-        "weight": 1
-      }
-    ],
+    "creature": [],
     "misc": [],
     "monster": [
       {
@@ -149,19 +106,19 @@
         "type": "minecraft:zombie",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 90
+        "weight": 100
       },
       {
         "type": "minecraft:zombie_villager",
         "maxCount": 1,
         "minCount": 1,
-        "weight": 5
+        "weight": 25
       },
       {
         "type": "minecraft:zombie_horse",
         "maxCount": 1,
         "minCount": 1,
-        "weight": 5
+        "weight": 100
       },
       {
         "type": "minecraft:skeleton",

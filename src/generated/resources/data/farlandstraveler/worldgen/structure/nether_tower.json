@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "#farlandstraveler:has_structure/nether_tower",
+  "max_distance_from_center": 6,
+  "size": 1,
+  "spawn_overrides": {},
+  "start_height": {
+    "above_bottom": 5
+  },
+  "start_pool": "farlandstraveler:nether_tower",
+  "step": "underground_structures",
+  "use_expansion_hack": true
+}
