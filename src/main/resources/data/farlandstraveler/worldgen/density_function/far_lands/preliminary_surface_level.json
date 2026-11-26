@@ -8,56 +8,113 @@
       "type": "minecraft:add",
       "argument1": 0.1171875,
       "argument2": {
-        "type": "minecraft:mul",
-        "argument1": {
-          "type": "minecraft:y_clamped_gradient",
-          "from_value": 0,
-          "from_y": -64,
-          "to_value": 1,
-          "to_y": -40
-        },
-        "argument2": {
-          "type": "minecraft:add",
-          "argument1": -0.1171875,
+        "type": "minecraft:range_choice",
+        "input": "minecraft:overworld/ridges",
+        "max_exclusive": 1000000,
+        "min_inclusive": -0.9,
+        "when_in_range": {
+          "type": "minecraft:mul",
+          "argument1": {
+            "type": "minecraft:y_clamped_gradient",
+            "from_value": 0,
+            "from_y": -64,
+            "to_value": 1,
+            "to_y": -40
+          },
           "argument2": {
             "type": "minecraft:add",
-            "argument1": -0.078125,
+            "argument1": -0.1171875,
             "argument2": {
-              "type": "minecraft:mul",
-              "argument1": {
-                "type": "minecraft:y_clamped_gradient",
-                "from_value": 1,
-                "from_y": 240,
-                "to_value": 0,
-                "to_y": 256
-              },
+              "type": "minecraft:add",
+              "argument1": -0.078125,
               "argument2": {
-                "type": "minecraft:add",
+                "type": "minecraft:mul",
                 "argument1": {
-                  "type": "minecraft:mul",
+                  "type": "minecraft:y_clamped_gradient",
+                  "from_value": 1,
+                  "from_y": 240,
+                  "to_value": 0,
+                  "to_y": 256
+                },
+                "argument2": {
+                  "type": "minecraft:add",
                   "argument1": {
-                    "type": "minecraft:cache_2d",
-                    "argument": "farlandstraveler:overworld/sea_of_end_gradient"
+                    "type": "minecraft:mul",
+                    "argument1": {
+                      "type": "minecraft:cache_2d",
+                      "argument": "farlandstraveler:overworld/sea_of_end_gradient"
+                    },
+                    "argument2": {
+                      "type": "minecraft:mul",
+                      "argument1": {
+                        "type": "minecraft:y_clamped_gradient",
+                        "from_value": 1,
+                        "from_y": 64,
+                        "to_value": 0,
+                        "to_y": 72
+                      },
+                      "argument2": {
+                        "type": "minecraft:add",
+                        "argument1": {
+                          "type": "minecraft:mul",
+                          "argument1": {
+                            "type": "minecraft:cache_2d",
+                            "argument": "farlandstraveler:overworld/sea_of_end_gradient"
+                          },
+                          "argument2": 8.0
+                        },
+                        "argument2": {
+                          "type": "minecraft:clamp",
+                          "input": {
+                            "type": "minecraft:add",
+                            "argument1": -0.703125,
+                            "argument2": {
+                              "type": "minecraft:mul",
+                              "argument1": 4,
+                              "argument2": {
+                                "type": "minecraft:quarter_negative",
+                                "argument": {
+                                  "type": "minecraft:mul",
+                                  "argument1": {
+                                    "type": "minecraft:add",
+                                    "argument1": {
+                                      "type": "minecraft:y_clamped_gradient",
+                                      "from_value": 1.5,
+                                      "from_y": -64,
+                                      "to_value": -1.5,
+                                      "to_y": 320
+                                    },
+                                    "argument2": {
+                                      "type": "minecraft:cache_2d",
+                                      "argument": "minecraft:overworld/offset"
+                                    }
+                                  },
+                                  "argument2": {
+                                    "type": "minecraft:cache_2d",
+                                    "argument": "minecraft:overworld/factor"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "max": 64,
+                          "min": -64
+                        }
+                      }
+                    }
                   },
                   "argument2": {
                     "type": "minecraft:mul",
                     "argument1": {
                       "type": "minecraft:y_clamped_gradient",
                       "from_value": 1,
-                      "from_y": 64,
+                      "from_y": 0,
                       "to_value": 0,
-                      "to_y": 72
+                      "to_y": 16
                     },
                     "argument2": {
                       "type": "minecraft:add",
-                      "argument1": {
-                        "type": "minecraft:mul",
-                        "argument1": {
-                          "type": "minecraft:cache_2d",
-                          "argument": "farlandstraveler:overworld/sea_of_end_gradient"
-                        },
-                        "argument2": 8.0
-                      },
+                      "argument1": 0.078125,
                       "argument2": {
                         "type": "minecraft:clamp",
                         "input": {
@@ -97,62 +154,12 @@
                       }
                     }
                   }
-                },
-                "argument2": {
-                  "type": "minecraft:mul",
-                  "argument1": {
-                    "type": "minecraft:y_clamped_gradient",
-                    "from_value": 1,
-                    "from_y": 0,
-                    "to_value": 0,
-                    "to_y": 16
-                  },
-                  "argument2": {
-                    "type": "minecraft:add",
-                    "argument1": 0.078125,
-                    "argument2": {
-                      "type": "minecraft:clamp",
-                      "input": {
-                        "type": "minecraft:add",
-                        "argument1": -0.703125,
-                        "argument2": {
-                          "type": "minecraft:mul",
-                          "argument1": 4,
-                          "argument2": {
-                            "type": "minecraft:quarter_negative",
-                            "argument": {
-                              "type": "minecraft:mul",
-                              "argument1": {
-                                "type": "minecraft:add",
-                                "argument1": {
-                                  "type": "minecraft:y_clamped_gradient",
-                                  "from_value": 1.5,
-                                  "from_y": -64,
-                                  "to_value": -1.5,
-                                  "to_y": 320
-                                },
-                                "argument2": {
-                                  "type": "minecraft:cache_2d",
-                                  "argument": "minecraft:overworld/offset"
-                                }
-                              },
-                              "argument2": {
-                                "type": "minecraft:cache_2d",
-                                "argument": "minecraft:overworld/factor"
-                              }
-                            }
-                          }
-                        }
-                      },
-                      "max": 64,
-                      "min": -64
-                    }
-                  }
                 }
               }
             }
           }
-        }
+        },
+        "when_out_of_range": 64
       }
     }
   },

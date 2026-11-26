@@ -1,25 +1,16 @@
 {
-  "type": "minecraft:mul",
-  "argument1": {
-    "type": "minecraft:range_choice",
-    "input": {
-      "type": "farlandstraveler:box_select",
-      "invert": false,
-      "origin_x": 14900000,
-      "origin_y": -25101648,
-      "origin_z": -14900000,
-      "extend_x": 33554432,
-      "extend_y": 50203297,
-      "extend_z": 29800000
-    },
-    "min_inclusive": 0,
-    "max_exclusive": 1,
-    "when_in_range": {
+  "type": "minecraft:range_choice",
+  "input": "minecraft:overworld/ridges",
+  "max_exclusive": 1000000,
+  "min_inclusive": -0.9,
+  "when_in_range": {
+    "type": "minecraft:mul",
+    "argument1": {
       "type": "minecraft:range_choice",
       "input": {
         "type": "farlandstraveler:box_select",
         "invert": false,
-        "origin_x": -48454432,
+        "origin_x": 14900000,
         "origin_y": -25101648,
         "origin_z": -14900000,
         "extend_x": 33554432,
@@ -33,12 +24,12 @@
         "input": {
           "type": "farlandstraveler:box_select",
           "invert": false,
-          "origin_x": -14900000,
+          "origin_x": -48454432,
           "origin_y": -25101648,
-          "origin_z": 14900000,
-          "extend_x": 29800000,
+          "origin_z": -14900000,
+          "extend_x": 33554432,
           "extend_y": 50203297,
-          "extend_z": 33554432
+          "extend_z": 29800000
         },
         "min_inclusive": 0,
         "max_exclusive": 1,
@@ -49,7 +40,7 @@
             "invert": false,
             "origin_x": -14900000,
             "origin_y": -25101648,
-            "origin_z": -48454432,
+            "origin_z": 14900000,
             "extend_x": 29800000,
             "extend_y": 50203297,
             "extend_z": 33554432
@@ -57,18 +48,42 @@
           "min_inclusive": 0,
           "max_exclusive": 1,
           "when_in_range": {
-            "type": "farlandstraveler:radial_gradient",
-            "center_x": 0.0,
-            "center_z": 0.0,
-            "inner_radius": 21071782.07935912,
-            "outer_radius": 21871782.07935912,
-            "inner_value": 1.0,
-            "outer_value": 0.0
+            "type": "minecraft:range_choice",
+            "input": {
+              "type": "farlandstraveler:box_select",
+              "invert": false,
+              "origin_x": -14900000,
+              "origin_y": -25101648,
+              "origin_z": -48454432,
+              "extend_x": 29800000,
+              "extend_y": 50203297,
+              "extend_z": 33554432
+            },
+            "min_inclusive": 0,
+            "max_exclusive": 1,
+            "when_in_range": {
+              "type": "farlandstraveler:radial_gradient",
+              "center_x": 0.0,
+              "center_z": 0.0,
+              "inner_radius": 21071782.07935912,
+              "outer_radius": 21871782.07935912,
+              "inner_value": 1.0,
+              "outer_value": 0.0
+            },
+            "when_out_of_range": {
+              "type": "farlandstraveler:radial_gradient",
+              "center_x": 0.0,
+              "center_z": 262612500,
+              "inner_radius": 278312500,
+              "outer_radius": 279112500,
+              "inner_value": 1.0,
+              "outer_value": 0.0
+            }
           },
           "when_out_of_range": {
             "type": "farlandstraveler:radial_gradient",
             "center_x": 0.0,
-            "center_z": 262612500,
+            "center_z": -262612500,
             "inner_radius": 278312500,
             "outer_radius": 279112500,
             "inner_value": 1.0,
@@ -77,8 +92,8 @@
         },
         "when_out_of_range": {
           "type": "farlandstraveler:radial_gradient",
-          "center_x": 0.0,
-          "center_z": -262612500,
+          "center_x": 262612500,
+          "center_z": 0.0,
           "inner_radius": 278312500,
           "outer_radius": 279112500,
           "inner_value": 1.0,
@@ -87,7 +102,7 @@
       },
       "when_out_of_range": {
         "type": "farlandstraveler:radial_gradient",
-        "center_x": 262612500,
+        "center_x": -262612500,
         "center_z": 0.0,
         "inner_radius": 278312500,
         "outer_radius": 279112500,
@@ -95,20 +110,12 @@
         "outer_value": 0.0
       }
     },
-    "when_out_of_range": {
-      "type": "farlandstraveler:radial_gradient",
-      "center_x": -262612500,
-      "center_z": 0.0,
-      "inner_radius": 278312500,
-      "outer_radius": 279112500,
-      "inner_value": 1.0,
-      "outer_value": 0.0
+    "argument2": {
+      "type": "minecraft:noise",
+      "noise": "minecraft:aquifer_fluid_level_floodedness",
+      "xz_scale": 1,
+      "y_scale": 0.67
     }
   },
-  "argument2": {
-    "type": "minecraft:noise",
-    "noise": "minecraft:aquifer_fluid_level_floodedness",
-    "xz_scale": 1,
-    "y_scale": 0.67
-  }
+  "when_out_of_range": 0
 }
