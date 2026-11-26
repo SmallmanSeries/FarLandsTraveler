@@ -1,0 +1,37 @@
+{
+  "type": "farlandstraveler:mineshaft_fragment",
+  "config": {
+    "embed_depth": {
+      "type": "minecraft:uniform",
+      "max_inclusive": 6,
+      "min_inclusive": 3
+    },
+    "fence": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:oak_fence",
+        "Properties": {
+          "east": "false",
+          "north": "false",
+          "south": "false",
+          "waterlogged": "false",
+          "west": "false"
+        }
+      }
+    },
+    "length": {
+      "type": "minecraft:uniform",
+      "max_inclusive": 20,
+      "min_inclusive": 16
+    },
+    "planks": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:oak_planks"
+      }
+    },
+    "rail_chance": 0.6,
+    "support_interval": 5,
+    "wall_search": 8
+  }
+}

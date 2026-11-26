@@ -123,6 +123,9 @@ public class FLTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> CRIMSON_STONE_CEILING_CRYSTALS = createKey("crimson_stone_ceiling_crystals");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CRIMSON_STONE_SINGLE_CRYSTAL = createKey("crimson_stone_single_crystal");
 
+    // 矿工之井：废弃矿道片段
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MINERS_WELLS_MINESHAFT = createKey("miners_wells_mineshaft");
+
     private static ResourceKey<ConfiguredFeature<?, ?>> createKey(String name) {
         return ResourceKey.create(Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath(FarLandsTraveler.MODID, name));
     }
@@ -909,6 +912,23 @@ public class FLTConfiguredFeatures {
                                         RandomOffsetPlacement.vertical(ConstantInt.of(1))
                                 )
                         )
+                )
+        );
+
+        // 矿工之井 --------------------------
+        // 废弃矿道片段：一段笔直矿道，木桥 + 木架 + 断断续续的铁轨
+        FeatureUtils.register(
+                context,
+                MINERS_WELLS_MINESHAFT,
+                FLTFeatures.MINESHAFT_FRAGMENT.get(),
+                new MineshaftFragmentConfiguration(
+                        BlockStateProvider.simple(Blocks.OAK_PLANKS),
+                        BlockStateProvider.simple(Blocks.OAK_FENCE),
+                        UniformInt.of(16, 20),
+                        UniformInt.of(3, 6),
+                        8,
+                        0.6F,
+                        5
                 )
         );
 

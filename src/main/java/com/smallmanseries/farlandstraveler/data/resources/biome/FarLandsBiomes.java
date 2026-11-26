@@ -546,6 +546,43 @@ public class FarLandsBiomes {
                 .build();
     }
 
+    // 天井生物群系
+    // 矿工之井
+    // 天井生物群系，井壁上满是因异常现象无限复制出来的矿道，伸出形成密密麻麻的木桥
+    public static Biome minersWells(HolderGetter<PlacedFeature> placedFeatures, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        MobSpawnSettings.Builder mobs = new MobSpawnSettings.Builder();
+        BiomeGenerationSettings.Builder generation = new BiomeGenerationSettings.Builder(placedFeatures, carvers);
+
+        // 正常的地表植被
+        globalOverworldGeneration(generation);
+        BiomeDefaultFeatures.addDefaultOres(generation);
+        BiomeDefaultFeatures.addDefaultSoftDisks(generation);
+        BiomeDefaultFeatures.addDefaultSprings(generation);
+        BiomeDefaultFeatures.addPlainGrass(generation);
+        BiomeDefaultFeatures.addBushes(generation);
+        addFarPlainVegetation(generation);
+        BiomeDefaultFeatures.addDefaultMushrooms(generation);
+        BiomeDefaultFeatures.addDefaultExtraVegetation(generation, true);
+
+        // 废弃矿道片段：会挂在井壁上
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, FLTPlacedFeatures.MINERS_WELLS_MINESHAFT);
+
+        BiomeDefaultFeatures.plainsSpawns(mobs);
+        BiomeDefaultFeatures.monsters(mobs, 100, 25, 100, 100, false);
+        mobs.creatureGenerationProbability(0.1F);
+
+        return baseBiome(0.8F, 0.4F)
+                .setAttribute(EnvironmentAttributes.BACKGROUND_MUSIC, new BackgroundMusic(FLTMusics.createMusic(FLTSoundEvents.MUSIC_FAR_LANDS_UNIVERSAL)))
+                .specialEffects(new BiomeSpecialEffects.Builder()
+                        .waterColor(0x5DB7EF)
+                        .grassColorOverride(0x54AF70)
+                        .foliageColorOverride(0x388E60)
+                        .build())
+                .mobSpawnSettings(mobs.build())
+                .generationSettings(generation.build())
+                .build();
+    }
+
     // 遥远之地
 
     // 边缘之地

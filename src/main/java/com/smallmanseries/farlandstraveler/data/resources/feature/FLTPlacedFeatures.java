@@ -108,6 +108,9 @@ public class FLTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> CRIMSON_STONE_CEILING_CRYSTALS = createKey("crimson_stone_ceiling_crystals");
     public static final ResourceKey<PlacedFeature> CRIMSON_STONE_SINGLE_CRYSTAL = createKey("crimson_stone_single_crystal");
 
+    // 矿工之井：废弃矿道片段
+    public static final ResourceKey<PlacedFeature> MINERS_WELLS_MINESHAFT = createKey("miners_wells_mineshaft");
+
     public static ResourceKey<PlacedFeature> createKey(String name) {
         return ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(FarLandsTraveler.MODID, name));
     }
@@ -695,6 +698,19 @@ public class FLTPlacedFeatures {
                 PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
                 CountPlacement.of(UniformInt.of(1, 5)),
                 RandomOffsetPlacement.of(ClampedNormalInt.of(0.0F, 3.0F, -10, 10), ClampedNormalInt.of(0.0F, 0.6F, -2, 2)),
+                BiomeFilter.biome()
+        );
+
+        // 矿工之井 --------------------------
+        // 废弃矿道片段：随机悬于崖壁之上，形成一道道木桥深入井中
+        PlacementUtils.register(
+                context,
+                MINERS_WELLS_MINESHAFT,
+                configuredFeatures.getOrThrow(FLTConfiguredFeatures.MINERS_WELLS_MINESHAFT),
+                CountPlacement.of(64),
+                InSquarePlacement.spread(),
+                PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
+                BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE),
                 BiomeFilter.biome()
         );
 
