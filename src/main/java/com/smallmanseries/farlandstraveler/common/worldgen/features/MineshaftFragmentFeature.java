@@ -61,7 +61,9 @@ public class MineshaftFragmentFeature extends Feature<MineshaftFragmentConfigura
                 if (!isOpen(level, pos)) {
                     // 只有结实的方块面才算墙（树叶、栅栏之类不算）
                     if (level.getBlockState(pos).isFaceSturdy(level, pos, direction.getOpposite())
-                            && step < nearestDistance) {
+                            && step < nearestDistance
+                            // 检测墙后面是不是水，减少矿井钻透含水层
+                            && level.getBlockState(pos.relative(direction, 2)).getFluidState().isEmpty()) {
                         nearest = direction;
                         nearestDistance = step;
                     }
