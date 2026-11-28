@@ -1,5 +1,5 @@
 {
-  "feature": "farlandstraveler:cube_wells_tree",
+  "feature": "farlandstraveler:cube_tree",
   "placement": [
     {
       "type": "minecraft:count_on_every_layer",
