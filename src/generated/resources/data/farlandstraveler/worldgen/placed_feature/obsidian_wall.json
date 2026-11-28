@@ -1,0 +1,12 @@
+{
+  "feature": "farlandstraveler:obsidian_wall",
+  "placement": [
+    {
+      "type": "farlandstraveler:obsidian_wall",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

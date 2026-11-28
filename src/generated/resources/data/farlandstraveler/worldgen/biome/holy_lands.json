@@ -29,7 +29,8 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground"
+      "minecraft:lake_lava_underground",
+      "farlandstraveler:obsidian_wall"
     ],
     [
       "minecraft:amethyst_geode"
@@ -57,7 +58,9 @@
       "minecraft:ore_diamond_large",
       "minecraft:ore_diamond_buried"
     ],
-    [],
+    [
+      "farlandstraveler:ancient_pillars"
+    ],
     [
       "minecraft:spring_water",
       "minecraft:spring_lava"

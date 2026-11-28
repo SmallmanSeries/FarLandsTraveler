@@ -21,4 +21,8 @@ public class FLTPlacementModifiers {
     // 每一列：把区块的 256 列全部按高度图取出来，用于「边境花田」的花毯
     public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<EveryColumnPlacement>> EVERY_COLUMN =
             PLACEMENT_MODIFIER_TYPES.register("every_column", () -> () -> EveryColumnPlacement.CODEC);
+
+    // 黑曜石墙专属放置修饰器
+    public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<ObsidianWallPlacement>> OBSIDIAN_WALL =
+            PLACEMENT_MODIFIER_TYPES.register("obsidian_wall", () -> () -> ObsidianWallPlacement.CODEC);
 }

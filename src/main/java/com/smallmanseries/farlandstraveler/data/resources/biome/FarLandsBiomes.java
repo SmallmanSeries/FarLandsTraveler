@@ -546,7 +546,8 @@ public class FarLandsBiomes {
         BiomeDefaultFeatures.addSurfaceFreezing(generation);
 
         // 黑曜石墙和远古石柱
-
+        generation.addFeature(GenerationStep.Decoration.LAKES, FLTPlacedFeatures.OBSIDIAN_WALL);
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, FLTPlacedFeatures.ANCIENT_PILLARS);
         // 蘑菇在生存测试就有了，因此加入
         BiomeDefaultFeatures.addDefaultMushrooms(generation);
         // 甘蔗在alpha版本加入且十分稀有，不影响整体氛围

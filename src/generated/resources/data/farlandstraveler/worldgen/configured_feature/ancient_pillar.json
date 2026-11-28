@@ -1,0 +1,26 @@
+{
+  "type": "farlandstraveler:ancient_pillar",
+  "config": {
+    "body": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "farlandstraveler:ancient_stone"
+      }
+    },
+    "can_place_on": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "farlandstraveler:ancient_grass_block"
+    },
+    "cap": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "farlandstraveler:ancient_moss_block"
+      }
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "max_inclusive": 5,
+      "min_inclusive": 3
+    }
+  }
+}

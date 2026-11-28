@@ -21,5 +21,6 @@ public class FLTFeatures {
     public static final DeferredHolder<Feature<? extends FeatureConfiguration>, Feature<SpikeConfiguration>> SPIKE = FEATURES.register("spike", () -> new SpikeFeature(SpikeConfiguration.CODEC));
     public static final DeferredHolder<Feature<? extends FeatureConfiguration>, Feature<CrystalClusterConfiguration>> CRYSTAL_CLUSTER = FEATURES.register("crystal_cluster", () -> new CrystalClusterFeature(CrystalClusterConfiguration.CODEC));
     public static final DeferredHolder<Feature<? extends FeatureConfiguration>, Feature<CascadeConfiguration>> CUBE_TREE = FEATURES.register("cube_tree", () -> new CubeTreeFeature(CascadeConfiguration.CODEC));
+    public static final DeferredHolder<Feature<? extends FeatureConfiguration>, Feature<AncientPillarConfiguration>> ANCIENT_PILLAR = FEATURES.register("ancient_pillar", () -> new AncientPillarFeature(AncientPillarConfiguration.CODEC));
     public static final DeferredHolder<Feature<? extends FeatureConfiguration>, Feature<MineshaftFragmentConfiguration>> MINESHAFT_FRAGMENT = FEATURES.register("mineshaft_fragment", () -> new MineshaftFragmentFeature(MineshaftFragmentConfiguration.CODEC));
 }

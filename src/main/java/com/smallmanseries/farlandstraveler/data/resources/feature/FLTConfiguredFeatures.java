@@ -123,6 +123,10 @@ public class FLTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> HOLY_LANDS_ROSES = createKey("holy_lands_roses");
     public static final ResourceKey<ConfiguredFeature<?, ?>> HOLY_LANDS_DANDELIONS = createKey("holy_lands_dandelions");
 
+    // 至高圣境：远古石柱、黑曜石墙
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ANCIENT_PILLAR = createKey("ancient_pillar");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> OBSIDIAN_WALL = createKey("obsidian_wall");
+
     // 绯红石林：发光的黑曜石晶体（地面向上、天花板向下）
     public static final ResourceKey<ConfiguredFeature<?, ?>> CRIMSON_STONE_FLOOR_CRYSTALS = createKey("crimson_stone_floor_crystals");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CRIMSON_STONE_CEILING_CRYSTALS = createKey("crimson_stone_ceiling_crystals");
@@ -868,6 +872,32 @@ public class FLTConfiguredFeatures {
                 HOLY_LANDS_DANDELIONS,
                 Feature.SIMPLE_BLOCK,
                 new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.DANDELION))
+        );
+
+        // 远古石柱：2×2，顶层远古苔藓块，第二层苔藓/石头各半，其余全是远古石头
+        FeatureUtils.register(
+                context,
+                ANCIENT_PILLAR,
+                FLTFeatures.ANCIENT_PILLAR.get(),
+                new AncientPillarConfiguration(
+                        BlockStateProvider.simple(FLTBlocks.ANCIENT_MOSS_BLOCK.get()),
+                        BlockStateProvider.simple(FLTBlocks.ANCIENT_STONE.get()),
+                        BlockPredicate.matchesBlocks(FLTBlocks.ANCIENT_GRASS_BLOCK.get()),
+                        UniformInt.of(3, 5)
+                )
+        );
+
+        // 黑曜石墙：沿 x = 0 / z = 0 铺开的黑曜石
+        FeatureUtils.register(
+                context,
+                OBSIDIAN_WALL,
+                Feature.BLOCK_COLUMN,
+                new BlockColumnConfiguration(
+                        List.of(BlockColumnConfiguration.layer(ConstantInt.of(3), BlockStateProvider.simple(Blocks.OBSIDIAN))),
+                        Direction.UP,
+                        BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE,
+                        false
+                )
         );
 
         // 绯红石林 --------------------------

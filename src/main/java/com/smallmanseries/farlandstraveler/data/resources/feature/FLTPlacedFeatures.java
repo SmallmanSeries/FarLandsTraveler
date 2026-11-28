@@ -3,6 +3,7 @@ package com.smallmanseries.farlandstraveler.data.resources.feature;
 import com.smallmanseries.farlandstraveler.FarLandsTraveler;
 import com.smallmanseries.farlandstraveler.common.block.FLTBlocks;
 import com.smallmanseries.farlandstraveler.common.worldgen.features.placements.EveryColumnPlacement;
+import com.smallmanseries.farlandstraveler.common.worldgen.features.placements.ObsidianWallPlacement;
 import com.smallmanseries.farlandstraveler.common.worldgen.features.placements.OffsetPlacement;
 import com.smallmanseries.farlandstraveler.common.worldgen.features.placements.SwirlPlacement;
 import net.minecraft.core.BlockPos;
@@ -118,6 +119,10 @@ public class FLTPlacedFeatures {
     // 边境圣域
     public static final ResourceKey<PlacedFeature> HOLY_LANDS_ROSES = createKey("holy_lands_roses");
     public static final ResourceKey<PlacedFeature> HOLY_LANDS_DANDELIONS = createKey("holy_lands_dandelions");
+
+    // 至高圣境：远古石柱、黑曜石墙
+    public static final ResourceKey<PlacedFeature> ANCIENT_PILLARS = createKey("ancient_pillars");
+    public static final ResourceKey<PlacedFeature> OBSIDIAN_WALL = createKey("obsidian_wall");
 
     public static ResourceKey<PlacedFeature> createKey(String name) {
         return ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(FarLandsTraveler.MODID, name));
@@ -698,11 +703,25 @@ public class FLTPlacedFeatures {
                 BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE)
         );
 
-
-
         // 黑曜石墙
+        PlacementUtils.register(
+                context,
+                OBSIDIAN_WALL,
+                configuredFeatures.getOrThrow(FLTConfiguredFeatures.OBSIDIAN_WALL),
+                ObsidianWallPlacement.of(Heightmap.Types.OCEAN_FLOOR_WG),
+                BiomeFilter.biome()
+        );
 
         // 远古石柱
+        PlacementUtils.register(
+                context,
+                ANCIENT_PILLARS,
+                configuredFeatures.getOrThrow(FLTConfiguredFeatures.ANCIENT_PILLAR),
+                CountOnEveryLayerPlacement.of(1),
+                BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE),
+
+                BiomeFilter.biome()
+        );
 
         // 绯红石林 --------------------------
         // 晶体只长在洞里，所以不按地表高度图定位。
