@@ -8,9 +8,13 @@ import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
+import net.minecraft.world.level.storage.loot.predicates.BonusLevelTableCondition;
 
 import java.util.Set;
 import java.util.function.Supplier;
@@ -39,7 +43,22 @@ public class FLTBlockLootGen extends BlockLootSubProvider {
         this.dropSelf(FLTBlocks.ANCIENT_MOSS_BLOCK.get());
         this.dropSelf(FLTBlocks.ANCIENT_STONE.get());
         this.add(FLTBlocks.ANCIENT_GRASS_BLOCK.get(), block -> this.createSingleItemTableWithSilkTouch(block, Blocks.DIRT));
-        this.add(FLTBlocks.ANCIENT_LEAVES.get(), block -> this.createLeavesDrops(block, FLTBlocks.ANCIENT_SAPLING.get(), ANCIENT_LEAVES_SAPLING_CHANCES));
+
+        // 树木
+        this.add(FLTBlocks.ANCIENT_LEAVES.get(), block -> this.createSilkTouchOrShearsDispatchTable(
+                block,
+                (
+                        (LootPoolSingletonContainer.Builder<?>)this.applyExplosionCondition(
+                                block,
+                                LootItem.lootTableItem(FLTBlocks.ANCIENT_SAPLING.get())
+                        )
+                ).when(
+                        BonusLevelTableCondition.bonusLevelFlatChance(
+                                enchantments.getOrThrow(Enchantments.FORTUNE),
+                                ANCIENT_LEAVES_SAPLING_CHANCES)
+                )
+        ));
+
         this.dropSelf(FLTBlocks.ANCIENT_LOG.get());
 
         // 小型花
