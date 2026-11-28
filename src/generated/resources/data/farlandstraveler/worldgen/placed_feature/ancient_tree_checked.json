@@ -3,19 +3,35 @@
   "placement": [
     {
       "type": "minecraft:noise_based_count",
-      "noise_factor": 24.0,
-      "noise_offset": 0.6,
-      "noise_to_count_ratio": 3
+      "noise_factor": 4.0,
+      "noise_offset": 0.4,
+      "noise_to_count_ratio": 2
     },
     {
       "type": "minecraft:in_square"
     },
     {
+      "type": "minecraft:surface_water_depth_filter",
+      "max_water_depth": 0
+    },
+    {
       "type": "minecraft:heightmap",
-      "heightmap": "MOTION_BLOCKING"
+      "heightmap": "OCEAN_FLOOR"
     },
     {
       "type": "minecraft:biome"
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:would_survive",
+        "state": {
+          "Name": "farlandstraveler:ancient_sapling",
+          "Properties": {
+            "stage": "0"
+          }
+        }
+      }
     }
   ]
 }

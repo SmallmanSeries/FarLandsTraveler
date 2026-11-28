@@ -8,7 +8,11 @@
         "sound": "farlandstraveler:music.far_lands.universal"
       }
     },
-    "minecraft:visual/sky_color": "#78a7ff"
+    "minecraft:visual/fog_color": "#c0d8ff",
+    "minecraft:visual/fog_end_distance": 256.0,
+    "minecraft:visual/fog_start_distance": 64.0,
+    "minecraft:visual/sky_color": "#88bbff",
+    "minecraft:visual/water_fog_color": "#050533"
   },
   "carvers": [
     "farlandstraveler:far_lands_cave",
@@ -17,13 +21,15 @@
   ],
   "downfall": 0.4,
   "effects": {
-    "water_color": "#3f76e4"
+    "dry_foliage_color": "#62ff42",
+    "foliage_color": "#62ff42",
+    "grass_color": "#b0ff7a",
+    "water_color": "#2d3eff"
   },
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -37,13 +43,6 @@
     [
       "minecraft:ore_dirt",
       "minecraft:ore_gravel",
-      "minecraft:ore_granite_upper",
-      "minecraft:ore_granite_lower",
-      "minecraft:ore_diorite_upper",
-      "minecraft:ore_diorite_lower",
-      "minecraft:ore_andesite_upper",
-      "minecraft:ore_andesite_lower",
-      "minecraft:ore_tuff",
       "minecraft:ore_coal_upper",
       "minecraft:ore_coal_lower",
       "minecraft:ore_iron_upper",
@@ -56,14 +55,7 @@
       "minecraft:ore_diamond",
       "minecraft:ore_diamond_medium",
       "minecraft:ore_diamond_large",
-      "minecraft:ore_diamond_buried",
-      "minecraft:ore_lapis",
-      "minecraft:ore_lapis_buried",
-      "minecraft:ore_copper",
-      "minecraft:underwater_magma",
-      "minecraft:disk_sand",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "minecraft:ore_diamond_buried"
     ],
     [],
     [
@@ -71,17 +63,12 @@
       "minecraft:spring_lava"
     ],
     [
-      "minecraft:glow_lichen",
-      "minecraft:patch_tall_grass_2",
-      "minecraft:patch_bush",
-      "minecraft:trees_plains",
-      "farlandstraveler:flower_far_lands_plains",
-      "minecraft:patch_grass_plain",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
-      "minecraft:patch_pumpkin",
       "minecraft:patch_sugar_cane",
-      "minecraft:patch_firefly_bush_near_water"
+      "farlandstraveler:ancient_tree_checked",
+      "farlandstraveler:holy_lands_roses",
+      "farlandstraveler:holy_lands_dandelions"
     ],
     [
       "minecraft:freeze_top_layer"

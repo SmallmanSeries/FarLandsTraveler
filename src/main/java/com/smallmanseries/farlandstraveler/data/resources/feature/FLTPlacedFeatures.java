@@ -1,6 +1,7 @@
 package com.smallmanseries.farlandstraveler.data.resources.feature;
 
 import com.smallmanseries.farlandstraveler.FarLandsTraveler;
+import com.smallmanseries.farlandstraveler.common.block.FLTBlocks;
 import com.smallmanseries.farlandstraveler.common.worldgen.features.placements.EveryColumnPlacement;
 import com.smallmanseries.farlandstraveler.common.worldgen.features.placements.OffsetPlacement;
 import com.smallmanseries.farlandstraveler.common.worldgen.features.placements.SwirlPlacement;
@@ -113,6 +114,10 @@ public class FLTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> CUBE_TREE = createKey("cube_tree");
     public static final ResourceKey<PlacedFeature> CUBE_WELLS_TREES = createKey("cube_wells_trees");
     public static final ResourceKey<PlacedFeature> MINERS_WELLS_MINESHAFT = createKey("miners_wells_mineshaft");
+
+    // 边境圣域
+    public static final ResourceKey<PlacedFeature> HOLY_LANDS_ROSES = createKey("holy_lands_roses");
+    public static final ResourceKey<PlacedFeature> HOLY_LANDS_DANDELIONS = createKey("holy_lands_dandelions");
 
     public static ResourceKey<PlacedFeature> createKey(String name) {
         return ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(FarLandsTraveler.MODID, name));
@@ -650,6 +655,54 @@ public class FLTPlacedFeatures {
                 PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome()
         );
+
+        // 边境圣域 --------------------------
+        // 远古树
+        PlacementUtils.register(
+                context,
+                ANCIENT_TREE_CHECKED,
+                configuredFeatures.getOrThrow(FLTConfiguredFeatures.ANCIENT_TREE),
+                NoiseBasedCountPlacement.of(2, 4.0, 0.4),
+                InSquarePlacement.spread(),
+                SurfaceWaterDepthFilter.forMaxDepth(0),
+                PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,
+                BiomeFilter.biome(),
+                PlacementUtils.filteredByBlockSurvival(FLTBlocks.ANCIENT_SAPLING.get())
+        );
+
+        // 玫瑰与蒲公英
+        PlacementUtils.register(
+                context,
+                HOLY_LANDS_ROSES,
+                configuredFeatures.getOrThrow(FLTConfiguredFeatures.HOLY_LANDS_ROSES),
+                NoiseThresholdCountPlacement.of(-0.8, 15, 4),
+                RarityFilter.onAverageOnceEvery(32),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP,
+                BiomeFilter.biome(),
+                CountPlacement.of(16),
+                RandomOffsetPlacement.ofTriangle(6, 2),
+                BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE)
+        );
+        PlacementUtils.register(
+                context,
+                HOLY_LANDS_DANDELIONS,
+                configuredFeatures.getOrThrow(FLTConfiguredFeatures.HOLY_LANDS_DANDELIONS),
+                NoiseThresholdCountPlacement.of(-0.8, 15, 4),
+                RarityFilter.onAverageOnceEvery(32),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP,
+                BiomeFilter.biome(),
+                CountPlacement.of(16),
+                RandomOffsetPlacement.ofTriangle(6, 2),
+                BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE)
+        );
+
+
+
+        // 黑曜石墙
+
+        // 远古石柱
 
         // 绯红石林 --------------------------
         // 晶体只长在洞里，所以不按地表高度图定位。

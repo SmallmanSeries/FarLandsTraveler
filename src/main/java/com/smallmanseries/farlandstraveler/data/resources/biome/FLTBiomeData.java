@@ -31,7 +31,7 @@ public class FLTBiomeData {
         context.register(FLTBiomes.FLOWER_LANDS, FarLandsBiomes.flowerLands(placedFeatures, carvers));
         context.register(FLTBiomes.ICE_DESERT, FarLandsBiomes.iceDesert(placedFeatures, carvers, false));
         context.register(FLTBiomes.FREEZING_DESERT, FarLandsBiomes.iceDesert(placedFeatures, carvers, true));
-        context.register(FLTBiomes.HOLY_LANDS, FarLandsBiomes.farLands(placedFeatures, carvers));
+        context.register(FLTBiomes.HOLY_LANDS, FarLandsBiomes.holyLands(placedFeatures, carvers));
         context.register(FLTBiomes.CRIMSON_STONE_FOREST, FarLandsBiomes.crimsonStoneForest(placedFeatures, carvers));
         context.register(FLTBiomes.CUBE_WELLS, FarLandsBiomes.cubeWells(placedFeatures, carvers));
         context.register(FLTBiomes.MINERS_WELLS, FarLandsBiomes.minersWells(placedFeatures, carvers));

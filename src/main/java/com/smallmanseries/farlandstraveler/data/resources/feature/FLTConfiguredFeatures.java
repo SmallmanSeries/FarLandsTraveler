@@ -119,6 +119,10 @@ public class FLTConfiguredFeatures {
     // 冰原沙漠 / 冻结沙漠
     public static final ResourceKey<ConfiguredFeature<?, ?>> ICE_SPIKE = createKey("ice_spike");
 
+    // 边境圣域
+    public static final ResourceKey<ConfiguredFeature<?, ?>> HOLY_LANDS_ROSES = createKey("holy_lands_roses");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> HOLY_LANDS_DANDELIONS = createKey("holy_lands_dandelions");
+
     // 绯红石林：发光的黑曜石晶体（地面向上、天花板向下）
     public static final ResourceKey<ConfiguredFeature<?, ?>> CRIMSON_STONE_FLOOR_CRYSTALS = createKey("crimson_stone_floor_crystals");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CRIMSON_STONE_CEILING_CRYSTALS = createKey("crimson_stone_ceiling_crystals");
@@ -852,6 +856,20 @@ public class FLTConfiguredFeatures {
                         2
                 ).ignoreVines().build()
         );
+        // 边境玫瑰与蒲公英
+        FeatureUtils.register(
+                context,
+                HOLY_LANDS_ROSES,
+                Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(BlockStateProvider.simple(FLTBlocks.FAR_LANDS_ROSE.get()))
+        );
+        FeatureUtils.register(
+                context,
+                HOLY_LANDS_DANDELIONS,
+                Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.DANDELION))
+        );
+
         // 绯红石林 --------------------------
         // 晶簇：中心高、外圈矮的一簇发光的黑曜石柱，根部把地形换成下界岩
         BlockStateProvider crystalBlock = RuleBasedStateProvider
@@ -926,6 +944,21 @@ public class FLTConfiguredFeatures {
                                         RandomOffsetPlacement.vertical(ConstantInt.of(1))
                                 )
                         )
+                )
+        );
+
+        // 立方之井 --------------------------
+        // 立方树：樱花瀑布的废案
+        FeatureUtils.register(
+                context,
+                CUBE_TREE,
+                FLTFeatures.CUBE_TREE.get(),
+                new CascadeConfiguration(
+                        Blocks.OAK_LOG.defaultBlockState(),
+                        Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true),
+                        UniformFloat.of(3.0F, 5.0F),
+                        ConstantFloat.of(1.0F),
+                        BlockPredicate.matchesTag(BlockTags.SUBSTRATE_OVERWORLD)
                 )
         );
 

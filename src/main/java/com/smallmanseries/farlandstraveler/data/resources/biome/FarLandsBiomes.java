@@ -507,6 +507,75 @@ public class FarLandsBiomes {
                 .build();
     }
 
+    // 边境圣域
+    // 模仿早期MC的生物群系。
+    // 那是经受全色之虹主赐福的圣地......
+    public static Biome holyLands(HolderGetter<PlacedFeature> placedFeatures, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        BiomeGenerationSettings.Builder generation = new BiomeGenerationSettings.Builder(placedFeatures, carvers);
+
+        // 生物先保持与原版平原一致。后续改为老版生物
+        MobSpawnSettings.Builder mobs = new MobSpawnSettings.Builder();
+        BiomeDefaultFeatures.plainsSpawns(mobs);
+
+        // 不加入地表岩浆湖
+        generation.addCarver(FLTCarvers.FAR_LANDS_CAVE);
+        generation.addCarver(FLTCarvers.FAR_LANDS_CAVE_EXTRA);
+        generation.addCarver(FLTCarvers.FAR_LANDS_CANYON);
+        generation.addFeature(GenerationStep.Decoration.LAKES, MiscOverworldPlacements.LAKE_LAVA_UNDERGROUND);
+        BiomeDefaultFeatures.addDefaultCrystalFormations(generation); // 晶洞 暂时保留
+        BiomeDefaultFeatures.addDefaultMonsterRoom(generation);
+
+        // 矿石：只添加早期的经典矿石（alpha时期）
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, OrePlacements.ORE_DIRT);
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, OrePlacements.ORE_GRAVEL);
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, OrePlacements.ORE_COAL_UPPER);
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, OrePlacements.ORE_COAL_LOWER);
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, OrePlacements.ORE_IRON_UPPER);
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, OrePlacements.ORE_IRON_MIDDLE);
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, OrePlacements.ORE_IRON_SMALL);
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, OrePlacements.ORE_GOLD);
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, OrePlacements.ORE_GOLD_LOWER);
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, OrePlacements.ORE_REDSTONE);
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, OrePlacements.ORE_REDSTONE_LOWER);
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, OrePlacements.ORE_DIAMOND);
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, OrePlacements.ORE_DIAMOND_MEDIUM);
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, OrePlacements.ORE_DIAMOND_LARGE);
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, OrePlacements.ORE_DIAMOND_BURIED);
+
+        BiomeDefaultFeatures.addDefaultSprings(generation);
+        BiomeDefaultFeatures.addSurfaceFreezing(generation);
+
+        // 黑曜石墙和远古石柱
+
+        // 蘑菇在生存测试就有了，因此加入
+        BiomeDefaultFeatures.addDefaultMushrooms(generation);
+        // 甘蔗在alpha版本加入且十分稀有，不影响整体氛围
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.PATCH_SUGAR_CANE);
+        // 远古树、边境玫瑰与蒲公英
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, FLTPlacedFeatures.ANCIENT_TREE_CHECKED);
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, FLTPlacedFeatures.HOLY_LANDS_ROSES);
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, FLTPlacedFeatures.HOLY_LANDS_DANDELIONS);
+
+        BiomeSpecialEffects effects = new BiomeSpecialEffects.Builder()
+                .waterColor(0x2D3EFF)
+                .grassColorOverride(0xB0FF7A)
+                .foliageColorOverride(0x62FF42)
+                .dryFoliageColorOverride(0x62FF42)
+                .build();
+
+        return baseBiome(0.8F, 0.4F)
+                .setAttribute(EnvironmentAttributes.BACKGROUND_MUSIC, new BackgroundMusic(FLTMusics.createMusic(FLTSoundEvents.MUSIC_FAR_LANDS_UNIVERSAL)))
+                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 0x050533)
+                .setAttribute(EnvironmentAttributes.FOG_COLOR, 0xC0D8FF)
+                .setAttribute(EnvironmentAttributes.SKY_COLOR, 0x88BBFF)
+                .setAttribute(EnvironmentAttributes.FOG_START_DISTANCE, 64.0F)
+                .setAttribute(EnvironmentAttributes.FOG_END_DISTANCE, 256.0F)
+                .specialEffects(effects)
+                .mobSpawnSettings(mobs.build())
+                .generationSettings(generation.build())
+                .build();
+    }
+
     // 绯红石林
     // 洞穴生物群系，天花板与地板大量长出发光的黑曜石晶簇，更深的地方还埋着旧日的下界塔。
     // 只在洞里生成任何东西，地表部分交给所在的地表群系。
