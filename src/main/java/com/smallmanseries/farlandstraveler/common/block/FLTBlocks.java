@@ -4,6 +4,7 @@ import com.smallmanseries.farlandstraveler.FarLandsTraveler;
 import com.smallmanseries.farlandstraveler.client.sound.FLTSoundTypes;
 import com.smallmanseries.farlandstraveler.common.item.BlockItemWithLore;
 import com.smallmanseries.farlandstraveler.common.item.FLTItems;
+import com.smallmanseries.farlandstraveler.common.misc.FLTTreeGrowers;
 import com.smallmanseries.farlandstraveler.mixin.accessor.IFireBlockAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -100,6 +101,10 @@ public class FLTBlocks {
     public static final DeferredBlock<Block> FAR_LANDS_PAEONIA = registerBlockItem("far_lands_paeonia", (prop) -> new FlowerBlock(MobEffects.NIGHT_VISION, 5.0F, prop), () -> Block.Properties.ofFullCopy(Blocks.POPPY));
 
     // 树苗
+    public static final DeferredBlock<Block> ANCIENT_SAPLING = registerBlockItem("ancient_sapling",
+            p -> new SaplingBlock(FLTTreeGrowers.ANCIENT, p),
+            () -> Block.Properties.ofFullCopy(Blocks.OAK_SAPLING)
+    );
 
     // 菌类（按植物处理）
 
@@ -111,6 +116,7 @@ public class FLTBlocks {
     public static final DeferredBlock<FlowerPotBlock> POTTED_FAR_LANDS_PAEONIA = BLOCKS.registerBlock("potted_far_lands_paeonia", (prop) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, FAR_LANDS_PAEONIA, prop), () -> Block.Properties.ofFullCopy(Blocks.FLOWER_POT));
 
     // 树苗盆栽
+    public static final DeferredBlock<FlowerPotBlock> POTTED_ANCIENT_SAPLING = BLOCKS.registerBlock("potted_ancient_sapling", (prop) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, ANCIENT_SAPLING, prop), () -> Block.Properties.ofFullCopy(Blocks.FLOWER_POT));
 
     // 菌类盆栽
 
@@ -169,7 +175,7 @@ public class FLTBlocks {
         fire.invokeSetFlammable(CYAN_FAR_LANDS_ROSE.get(), 60, 100);
         fire.invokeSetFlammable(FAR_LANDS_PAEONIA.get(), 60, 100);
 
-        fire.invokeSetFlammable(ANCIENT_LOG.get(), 5, 5);
+        fire.invokeSetFlammable(ANCIENT_LOG.get(), 9999, 9999);
         fire.invokeSetFlammable(ANCIENT_LEAVES.get(), 30, 60);
     }
 }

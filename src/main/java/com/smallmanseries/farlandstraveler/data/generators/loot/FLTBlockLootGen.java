@@ -39,7 +39,7 @@ public class FLTBlockLootGen extends BlockLootSubProvider {
         this.dropSelf(FLTBlocks.ANCIENT_MOSS_BLOCK.get());
         this.dropSelf(FLTBlocks.ANCIENT_STONE.get());
         this.add(FLTBlocks.ANCIENT_GRASS_BLOCK.get(), block -> this.createSingleItemTableWithSilkTouch(block, Blocks.DIRT));
-        this.add(FLTBlocks.ANCIENT_LEAVES.get(), block -> this.createLeavesDrops(block, FLTBlocks.TEST_BLOCK.get(), ANCIENT_LEAVES_SAPLING_CHANCES));
+        this.add(FLTBlocks.ANCIENT_LEAVES.get(), block -> this.createLeavesDrops(block, FLTBlocks.ANCIENT_SAPLING.get(), ANCIENT_LEAVES_SAPLING_CHANCES));
         this.dropSelf(FLTBlocks.ANCIENT_LOG.get());
 
         // 小型花
@@ -47,11 +47,16 @@ public class FLTBlockLootGen extends BlockLootSubProvider {
         this.dropSelf(FLTBlocks.CYAN_FAR_LANDS_ROSE.get());
         this.dropSelf(FLTBlocks.FAR_LANDS_PAEONIA.get());
 
+        // 树苗
+        this.dropSelf(FLTBlocks.ANCIENT_SAPLING.get());
+
         // 小型花盆栽
         this.dropPottedContents(FLTBlocks.POTTED_FAR_LANDS_ROSE.get());
         this.dropPottedContents(FLTBlocks.POTTED_CYAN_FAR_LANDS_ROSE.get());
         this.dropPottedContents(FLTBlocks.POTTED_FAR_LANDS_PAEONIA.get());
 
+        // 树苗盆栽
+        this.dropPottedContents(FLTBlocks.POTTED_ANCIENT_SAPLING.get());
     }
 
     @Override

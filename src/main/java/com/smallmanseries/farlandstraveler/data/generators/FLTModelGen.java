@@ -68,6 +68,8 @@ public class FLTModelGen extends ModelProvider {
         blockModels.createPlantWithDefaultItem(FLTBlocks.FAR_LANDS_ROSE.get(), FLTBlocks.POTTED_FAR_LANDS_ROSE.get(), BlockModelGenerators.PlantType.NOT_TINTED);
         blockModels.createPlantWithDefaultItem(FLTBlocks.CYAN_FAR_LANDS_ROSE.get(), FLTBlocks.POTTED_CYAN_FAR_LANDS_ROSE.get(), BlockModelGenerators.PlantType.NOT_TINTED);
         blockModels.createPlantWithDefaultItem(FLTBlocks.FAR_LANDS_PAEONIA.get(), FLTBlocks.POTTED_FAR_LANDS_PAEONIA.get(), BlockModelGenerators.PlantType.NOT_TINTED);
+        // 树苗
+        blockModels.createPlantWithDefaultItem(FLTBlocks.ANCIENT_SAPLING.get(), FLTBlocks.POTTED_ANCIENT_SAPLING.get(), BlockModelGenerators.PlantType.NOT_TINTED);
     }
 
     private void generateItemModels(ItemModelGenerators itemModels) {

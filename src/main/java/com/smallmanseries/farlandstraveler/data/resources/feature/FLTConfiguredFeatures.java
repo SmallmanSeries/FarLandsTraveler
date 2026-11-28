@@ -52,6 +52,10 @@ import java.util.OptionalInt;
 public class FLTConfiguredFeatures {
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> FLOWER_FAR_LANDS_PLAINS = createKey("flower_far_lands_plains");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BOLDER_TREE = createKey("bolder_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FANCY_BOLDER_TREE = createKey("fancy_bolder_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> OPAL_TREE = createKey("opal_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ANCIENT_TREE = createKey("ancient_tree");
 
     // 边境之地边缘装饰
     public static final ResourceKey<ConfiguredFeature<?, ?>> WALL_OF_BLOOM_BUSH = createKey("wall_of_bloom_bush");
@@ -77,9 +81,6 @@ public class FLTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> BOLDER_TREE_BEES_LEAF_LITTER = createKey("bolder_tree_bees_leaf_litter");
     public static final ResourceKey<ConfiguredFeature<?, ?>> OPAL_TREE_BEES_LEAF_LITTER = createKey("opal_tree_bees_leaf_litter");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FANCY_BOLDER_TREE_BEES_LEAF_LITTER = createKey("fancy_bolder_tree_bees_leaf_litter");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> BOLDER_TREE = createKey("bolder_tree");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> FANCY_BOLDER_TREE = createKey("fancy_bolder_tree");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> OPAL_TREE = createKey("opal_tree");
 
     // 飘浮草原 / 繁星草原
     public static final ResourceKey<ConfiguredFeature<?, ?>> FLOATING_PLAINS_GRASS = createKey("floating_plains_grass");
@@ -839,6 +840,18 @@ public class FLTConfiguredFeatures {
                 )
         );
 
+        // 边境圣域 --------------------------
+        // 远古树
+        FeatureUtils.register(
+                context, ANCIENT_TREE, Feature.TREE, createStraightBlobTree(
+                        FLTBlocks.ANCIENT_LOG.get(),
+                        FLTBlocks.ANCIENT_LEAVES.get(),
+                        4,
+                        2,
+                        0,
+                        2
+                ).ignoreVines().build()
+        );
         // 绯红石林 --------------------------
         // 晶簇：中心高、外圈矮的一簇发光的黑曜石柱，根部把地形换成下界岩
         BlockStateProvider crystalBlock = RuleBasedStateProvider

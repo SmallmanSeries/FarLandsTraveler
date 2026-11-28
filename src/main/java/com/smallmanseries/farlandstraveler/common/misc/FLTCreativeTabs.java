@@ -52,6 +52,7 @@ public class FLTCreativeTabs {
                 output.accept(FLTBlocks.ANCIENT_MOSS_BLOCK); // JE-rd-131655 2009/5/13
                 output.accept(FLTBlocks.ANCIENT_STONE); // JE-rd-131655 2009/5/13
                 output.accept(FLTBlocks.ANCIENT_GRASS_BLOCK); // JE-rd-20090515 2009/5/15
+                output.accept(FLTBlocks.ANCIENT_SAPLING); // JE-rd-161348 2009/5/16
                 output.accept(FLTBlocks.ANCIENT_LEAVES); // JE-c0.0.14a 2009/5/27
                 output.accept(FLTBlocks.ANCIENT_LOG); // JE-c0.0.14a 2009/5/27
                 output.accept(FLTBlocks.FAR_LANDS_ROSE); // JE-c0.0.20a 2009/6/20

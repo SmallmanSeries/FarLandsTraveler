@@ -29,6 +29,10 @@ public class FLTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> FLOWER_FAR_LANDS_PLAINS = createKey("flower_far_lands_plains");
     public static final ResourceKey<PlacedFeature> GRASS_CHECKED = createKey("grass_checked");
     public static final ResourceKey<PlacedFeature> SEAGRASS_CHECKED = createKey("seagrass_checked");
+    public static final ResourceKey<PlacedFeature> BOLDER_TREE = createKey("bolder_tree");
+    public static final ResourceKey<PlacedFeature> FANCY_BOLDER_TREE = createKey("fancy_bolder_tree");
+    public static final ResourceKey<PlacedFeature> OPAL_TREE = createKey("opal_tree");
+    public static final ResourceKey<PlacedFeature> ANCIENT_TREE_CHECKED = createKey("ancient_tree_checked");
 
     // 边境之地边缘装饰
     public static final ResourceKey<PlacedFeature> FLOWER_CHERRY_WALL_OF_BLOOM = createKey("flower_cherry_wall_of_bloom");
@@ -54,9 +58,6 @@ public class FLTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> WOOD_LANDS_TREE_ON_TREE = createKey("wood_lands_tree_on_tree");
     public static final ResourceKey<PlacedFeature> WOOD_LANDS_FLOWERS = createKey("wood_lands_flowers");
     public static final ResourceKey<PlacedFeature> WOOD_LANDS_NORMAL_TREES = createKey("wood_lands_normal_trees");
-    public static final ResourceKey<PlacedFeature> BOLDER_TREE = createKey("bolder_tree");
-    public static final ResourceKey<PlacedFeature> FANCY_BOLDER_TREE = createKey("fancy_bolder_tree");
-    public static final ResourceKey<PlacedFeature> OPAL_TREE = createKey("opal_tree");
     public static final ResourceKey<PlacedFeature> FALLEN_BOLDER_TREE = createKey("fallen_bolder_tree");
     public static final ResourceKey<PlacedFeature> FALLEN_OPAL_TREE = createKey("fallen_opal_tree");
     public static final ResourceKey<PlacedFeature> BOLDER_TREE_BEES_LEAF_LITTER = createKey("bolder_tree_bees_leaf_litter");
