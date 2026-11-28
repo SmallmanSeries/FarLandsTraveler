@@ -22,6 +22,15 @@ public class FLTSoundTypes {
             FLTSoundEvents.BLOCK_CLASSIC_STONE_HIT,
             FLTSoundEvents.BLOCK_CLASSIC_STONE_FALL);
 
+    public static final SoundType CLASSIC_WOOD = new DeferredSoundType(
+            2.0F,
+            1.0F,
+            FLTSoundEvents.BLOCK_CLASSIC_WOOD_BREAK,
+            FLTSoundEvents.BLOCK_CLASSIC_WOOD_STEP,
+            FLTSoundEvents.BLOCK_CLASSIC_WOOD_PLACE,
+            FLTSoundEvents.BLOCK_CLASSIC_WOOD_HIT,
+            FLTSoundEvents.BLOCK_CLASSIC_WOOD_FALL);
+
     public static final SoundType PE_STONE = new DeferredSoundType(
             1.0F,
             1.0F,

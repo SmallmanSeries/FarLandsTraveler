@@ -31,6 +31,21 @@ public class FLTBlockTagGen extends BlockTagsProvider {
         this.tag(BlockTags.MINEABLE_WITH_SHOVEL).add(
                 FLTBlocks.ANCIENT_GRASS_BLOCK.get()
         );
+        this.tag(BlockTags.VALID_SPAWN).add(
+                FLTBlocks.ANCIENT_GRASS_BLOCK.get()
+        );
+        this.tag(BlockTags.ANIMALS_SPAWNABLE_ON).add(
+                FLTBlocks.ANCIENT_GRASS_BLOCK.get()
+        );
+        this.tag(BlockTags.GRASS_BLOCKS).add(
+                FLTBlocks.ANCIENT_GRASS_BLOCK.get()
+        );
+        this.tag(BlockTags.LEAVES).add(
+                FLTBlocks.ANCIENT_LEAVES.get()
+        );
+        this.tag(BlockTags.LOGS).add(
+                FLTBlocks.ANCIENT_LOG.get()
+        );
         this.tag(BlockTags.BEE_ATTRACTIVE).add(
                 FLTBlocks.FAR_LANDS_ROSE.get(),
                 FLTBlocks.CYAN_FAR_LANDS_ROSE.get(),

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "farlandstraveler:block/ancient_leaves"
+  }
+}

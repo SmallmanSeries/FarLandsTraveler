@@ -8,7 +8,12 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.client.data.models.model.TexturedModel;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.data.PackOutput;
+import net.minecraft.world.level.block.Blocks;
 
 public class FLTModelGen extends ModelProvider {
     public FLTModelGen(PackOutput output) {
@@ -21,6 +26,30 @@ public class FLTModelGen extends ModelProvider {
         generateItemModels(itemModels);
     }
 
+    private void createGrassBlocks(BlockModelGenerators blockModels) {
+        Material bottomTexture = TextureMapping.getBlockTexture(Blocks.DIRT);
+        TextureMapping snowyMapping = new TextureMapping()
+                .put(TextureSlot.BOTTOM, bottomTexture)
+                .copyForced(TextureSlot.BOTTOM, TextureSlot.PARTICLE)
+                .put(TextureSlot.TOP, TextureMapping.getBlockTexture(FLTBlocks.ANCIENT_GRASS_BLOCK.get(), "_top"))
+                .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(FLTBlocks.ANCIENT_GRASS_BLOCK.get(), "_snow"));
+
+        blockModels.createGrassLikeBlock(
+                FLTBlocks.ANCIENT_GRASS_BLOCK.get(),
+                BlockModelGenerators.createRotatedVariants(
+                        BlockModelGenerators.plainModel(
+                                TexturedModel.CUBE_TOP_BOTTOM
+                                        .get(FLTBlocks.ANCIENT_GRASS_BLOCK.get())
+                                        .updateTextures(m -> m.put(TextureSlot.BOTTOM, bottomTexture))
+                                        .create(FLTBlocks.ANCIENT_GRASS_BLOCK.get(), blockModels.modelOutput)
+                        )
+                ),
+                BlockModelGenerators.plainVariant(
+                        ModelTemplates.CUBE_BOTTOM_TOP.createWithSuffix(FLTBlocks.ANCIENT_GRASS_BLOCK.get(), "_snow", snowyMapping, blockModels.modelOutput)
+                )
+        );
+    }
+
     private void generateBlockModels(BlockModelGenerators blockModels) {
         // 测试方块
         blockModels.createTrivialCube(FLTBlocks.TEST_BLOCK.get());
@@ -28,8 +57,12 @@ public class FLTModelGen extends ModelProvider {
         blockModels.createTrivialCube(FLTBlocks.INVALID_BLOCK.get());
         // 地表方块
         blockModels.createTrivialCube(FLTBlocks.GLOWING_OBSIDIAN.get());
-        blockModels.createTrivialBlock(FLTBlocks.ANCIENT_GRASS_BLOCK.get(), FLTTexturedModels.CUBE_ANCIENT);
+        blockModels.createTrivialBlock(FLTBlocks.ANCIENT_MOSS_BLOCK.get(), FLTTexturedModels.CUBE_ANCIENT);
         blockModels.createTrivialBlock(FLTBlocks.ANCIENT_STONE.get(), FLTTexturedModels.CUBE_ANCIENT);
+        this.createGrassBlocks(blockModels);
+        blockModels.woodProvider(FLTBlocks.ANCIENT_LOG.get()).logWithHorizontal(FLTBlocks.ANCIENT_LOG.get());
+        blockModels.createTrivialBlock(FLTBlocks.ANCIENT_LEAVES.get(), TexturedModel.LEAVES);
+
         // 其他植物
         // 小型花 & 小型花盆栽
         blockModels.createPlantWithDefaultItem(FLTBlocks.FAR_LANDS_ROSE.get(), FLTBlocks.POTTED_FAR_LANDS_ROSE.get(), BlockModelGenerators.PlantType.NOT_TINTED);

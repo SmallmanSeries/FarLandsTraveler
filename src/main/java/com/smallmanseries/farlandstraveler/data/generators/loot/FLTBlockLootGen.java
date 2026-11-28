@@ -10,6 +10,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 
 import java.util.Set;
 import java.util.function.Supplier;
@@ -22,6 +23,7 @@ public class FLTBlockLootGen extends BlockLootSubProvider {
             )
             .map(ItemLike::asItem)
             .collect(Collectors.toSet());
+    private static final float[] ANCIENT_LEAVES_SAPLING_CHANCES = new float[]{0.1F, 0.125F, 0.166666672F, 0.2F};
 
     public FLTBlockLootGen(HolderLookup.Provider registries) {
         super(EXPLOSION_RESISTANT, FeatureFlags.REGISTRY.allFlags(), registries);
@@ -34,8 +36,11 @@ public class FLTBlockLootGen extends BlockLootSubProvider {
 
         // 地表方块
         this.dropSelf(FLTBlocks.GLOWING_OBSIDIAN.get());
-        this.dropSelf(FLTBlocks.ANCIENT_GRASS_BLOCK.get());
+        this.dropSelf(FLTBlocks.ANCIENT_MOSS_BLOCK.get());
         this.dropSelf(FLTBlocks.ANCIENT_STONE.get());
+        this.add(FLTBlocks.ANCIENT_GRASS_BLOCK.get(), block -> this.createSingleItemTableWithSilkTouch(block, Blocks.DIRT));
+        this.add(FLTBlocks.ANCIENT_LEAVES.get(), block -> this.createLeavesDrops(block, FLTBlocks.TEST_BLOCK.get(), ANCIENT_LEAVES_SAPLING_CHANCES));
+        this.dropSelf(FLTBlocks.ANCIENT_LOG.get());
 
         // 小型花
         this.dropSelf(FLTBlocks.FAR_LANDS_ROSE.get());

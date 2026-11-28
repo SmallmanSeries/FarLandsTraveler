@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "minecraft:block/dirt",
+    "particle": "minecraft:block/dirt",
+    "side": "farlandstraveler:block/ancient_grass_block_snow",
+    "top": "farlandstraveler:block/ancient_grass_block_top"
+  }
+}

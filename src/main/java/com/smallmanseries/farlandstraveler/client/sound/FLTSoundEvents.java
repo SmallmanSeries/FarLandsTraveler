@@ -25,6 +25,13 @@ public class FLTSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> BLOCK_CLASSIC_STONE_HIT = register("block.classic_stone.hit");
     public static final DeferredHolder<SoundEvent, SoundEvent> BLOCK_CLASSIC_STONE_FALL = register("block.classic_stone.fall");
 
+    // 经典木头
+    public static final DeferredHolder<SoundEvent, SoundEvent> BLOCK_CLASSIC_WOOD_BREAK = register("block.classic_wood.break");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BLOCK_CLASSIC_WOOD_STEP = register("block.classic_wood.step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BLOCK_CLASSIC_WOOD_PLACE = register("block.classic_wood.place");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BLOCK_CLASSIC_WOOD_HIT = register("block.classic_wood.hit");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BLOCK_CLASSIC_WOOD_FALL = register("block.classic_wood.fall");
+
     // 携带版石头
     public static final DeferredHolder<SoundEvent, SoundEvent> BLOCK_PE_STONE_BREAK = register("block.pe_stone.break");
     public static final DeferredHolder<SoundEvent, SoundEvent> BLOCK_PE_STONE_STEP = register("block.pe_stone.step");

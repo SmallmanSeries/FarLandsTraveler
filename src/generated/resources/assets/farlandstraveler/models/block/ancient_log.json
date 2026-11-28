@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "farlandstraveler:block/ancient_log_top",
+    "side": "farlandstraveler:block/ancient_log"
+  }
+}

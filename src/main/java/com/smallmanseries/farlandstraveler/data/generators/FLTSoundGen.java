@@ -89,6 +89,43 @@ public class FLTSoundGen extends SoundDefinitionsProvider {
                         sound(Identifier.withDefaultNamespace("dig/stone4"))
                 ).subtitle("subtitles.block.generic.footsteps"));
 
+        // 经典木头
+        this.add(FLTSoundEvents.BLOCK_CLASSIC_WOOD_BREAK,
+                definition().with(
+                        sound(Identifier.withDefaultNamespace("dig/wood1")),
+                        sound(Identifier.withDefaultNamespace("dig/wood2")),
+                        sound(Identifier.withDefaultNamespace("dig/wood3")),
+                        sound(Identifier.withDefaultNamespace("dig/wood4"))
+                ).subtitle("subtitles.block.generic.break"));
+        this.add(FLTSoundEvents.BLOCK_CLASSIC_WOOD_FALL,
+                definition().with(
+                        sound(Identifier.withDefaultNamespace("dig/wood1")),
+                        sound(Identifier.withDefaultNamespace("dig/wood2")),
+                        sound(Identifier.withDefaultNamespace("dig/wood3")),
+                        sound(Identifier.withDefaultNamespace("dig/wood4"))
+                ).subtitle("subtitles.block.generic.fall"));
+        this.add(FLTSoundEvents.BLOCK_CLASSIC_WOOD_HIT,
+                definition().with(
+                        sound(Identifier.withDefaultNamespace("dig/wood1")),
+                        sound(Identifier.withDefaultNamespace("dig/wood2")),
+                        sound(Identifier.withDefaultNamespace("dig/wood3")),
+                        sound(Identifier.withDefaultNamespace("dig/wood4"))
+                ).subtitle("subtitles.block.generic.hit"));
+        this.add(FLTSoundEvents.BLOCK_CLASSIC_WOOD_PLACE,
+                definition().with(
+                        sound(Identifier.withDefaultNamespace("dig/wood1")),
+                        sound(Identifier.withDefaultNamespace("dig/wood2")),
+                        sound(Identifier.withDefaultNamespace("dig/wood3")),
+                        sound(Identifier.withDefaultNamespace("dig/wood4"))
+                ).subtitle("subtitles.block.generic.place"));
+        this.add(FLTSoundEvents.BLOCK_CLASSIC_WOOD_STEP,
+                definition().with(
+                        sound(Identifier.withDefaultNamespace("dig/wood1")),
+                        sound(Identifier.withDefaultNamespace("dig/wood2")),
+                        sound(Identifier.withDefaultNamespace("dig/wood3")),
+                        sound(Identifier.withDefaultNamespace("dig/wood4"))
+                ).subtitle("subtitles.block.generic.footsteps"));
+
         // 携带版石头
         this.add(FLTSoundEvents.BLOCK_PE_STONE_BREAK,
                 definition().with(

@@ -5,17 +5,18 @@ import com.smallmanseries.farlandstraveler.client.sound.FLTSoundTypes;
 import com.smallmanseries.farlandstraveler.common.item.BlockItemWithLore;
 import com.smallmanseries.farlandstraveler.common.item.FLTItems;
 import com.smallmanseries.farlandstraveler.mixin.accessor.IFireBlockAccessor;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.FlowerBlock;
-import net.minecraft.world.level.block.FlowerPotBlock;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -52,7 +53,7 @@ public class FLTBlocks {
                     .strength(50.0F, 1200.0F)
                     .sound(FLTSoundTypes.PE_STONE));
 
-    public static final DeferredBlock<Block> ANCIENT_GRASS_BLOCK = registerBlockItemWithLore("ancient_grass_block", Block::new,
+    public static final DeferredBlock<Block> ANCIENT_MOSS_BLOCK = registerBlockItemWithLore("ancient_moss_block", Block::new,
             () -> BlockBehaviour.Properties.of()
                     .mapColor(MapColor.GRASS)
                     .strength(0.6F)
@@ -66,12 +67,26 @@ public class FLTBlocks {
                     .strength(1.5F, 6.0F)
                     .sound(FLTSoundTypes.CLASSIC_STONE));
 
+    public static final DeferredBlock<Block> ANCIENT_GRASS_BLOCK = registerBlockItemWithLore("ancient_grass_block", AncientGrassBlock::new,
+            () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.GRASS)
+                    .strength(0.6F)
+                    .sound(FLTSoundTypes.CLASSIC_GRASS));
 
     // 地底方块
 
     // 矿石
 
     // 树木及其制品（顺序：原木、木、去皮原木、去皮木、木板、楼梯、台阶、栅栏、栅栏门、门、活板门、压力板、按钮、树叶、繁花树叶（若有）、垂藤（若有）、光体（如白玉树晶）、其他）
+    // 远古树（人类称呼） / 圣树（边境人的称呼）
+    public static final DeferredBlock<Block> ANCIENT_LEAVES = registerBlockItem("ancient_leaves", p -> new TintedParticleLeavesBlock(0F, p),
+            () -> leavesProperties(FLTSoundTypes.CLASSIC_GRASS)
+    );
+
+    public static final DeferredBlock<Block> ANCIENT_LOG = registerBlockItem("ancient_log", RotatedPillarBlock::new,
+            () -> logProperties(MapColor.WOOD, MapColor.PODZOL, FLTSoundTypes.CLASSIC_WOOD).ignitedByLava()
+    );
+
     // 苍境树
 
     // 白玉树
@@ -100,6 +115,34 @@ public class FLTBlocks {
     // 菌类盆栽
 
 
+    // 属性模板
+    private static BlockBehaviour.Properties leavesProperties(SoundType soundType) {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.PLANT)
+                .strength(0.2F)
+                .randomTicks()
+                .sound(soundType)
+                .noOcclusion()
+                .isValidSpawn(Blocks::never)
+                .isSuffocating(FLTBlocks::neverPredict)
+                .isViewBlocking(FLTBlocks::neverPredict)
+                .ignitedByLava()
+                .pushReaction(PushReaction.DESTROY)
+                .isRedstoneConductor(FLTBlocks::neverPredict);
+    }
+
+    private static BlockBehaviour.Properties logProperties(MapColor topColor, MapColor sideColor, SoundType soundType) {
+        return BlockBehaviour.Properties.of()
+                .mapColor((state) -> state.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y ? topColor : sideColor)
+                .instrument(NoteBlockInstrument.BASS)
+                .strength(2.0F)
+                .sound(soundType);
+    }
+
+    public static Boolean neverPredict(BlockState state, BlockGetter blockGetter, BlockPos blockPos) {
+        return false;
+    }
+
     // 注册
     private static <T extends Block> DeferredBlock<T> registerBlockItem(String name, Function<Block.Properties, T> function, Supplier<Block.Properties> prop) {
         DeferredBlock<T> obj = BLOCKS.register(name, (key) -> function.apply(prop.get().setId(ResourceKey.create(Registries.BLOCK, key))));
@@ -126,5 +169,7 @@ public class FLTBlocks {
         fire.invokeSetFlammable(CYAN_FAR_LANDS_ROSE.get(), 60, 100);
         fire.invokeSetFlammable(FAR_LANDS_PAEONIA.get(), 60, 100);
 
+        fire.invokeSetFlammable(ANCIENT_LOG.get(), 5, 5);
+        fire.invokeSetFlammable(ANCIENT_LEAVES.get(), 30, 60);
     }
 }

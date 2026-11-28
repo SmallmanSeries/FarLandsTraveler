@@ -1,6 +1,8 @@
 {
-  "parent": "farlandstraveler:block/cube_ancient",
+  "parent": "minecraft:block/cube_bottom_top",
   "textures": {
-    "all": "farlandstraveler:block/ancient_grass_block"
+    "bottom": "minecraft:block/dirt",
+    "side": "farlandstraveler:block/ancient_grass_block_side",
+    "top": "farlandstraveler:block/ancient_grass_block_top"
   }
 }
