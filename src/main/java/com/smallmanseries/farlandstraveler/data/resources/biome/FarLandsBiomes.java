@@ -8,6 +8,7 @@ import net.minecraft.data.worldgen.BiomeDefaultFeatures;
 import net.minecraft.data.worldgen.biome.OverworldBiomes;
 import net.minecraft.data.worldgen.placement.CavePlacements;
 import net.minecraft.data.worldgen.placement.MiscOverworldPlacements;
+import net.minecraft.data.worldgen.placement.OrePlacements;
 import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.world.attribute.BackgroundMusic;
 import net.minecraft.world.attribute.EnvironmentAttributes;
@@ -577,6 +578,44 @@ public class FarLandsBiomes {
                         .waterColor(0x5DB7EF)
                         .grassColorOverride(0x54AF70)
                         .foliageColorOverride(0x388E60)
+                        .build())
+                .mobSpawnSettings(mobs.build())
+                .generationSettings(generation.build())
+                .build();
+    }
+
+    // 立方之井
+    // 底子与矿工之井一致（荒废井区的草皮与碎石），只是树换成了“立方树”，整片配色偏橙。
+    public static Biome cubeWells(HolderGetter<PlacedFeature> placedFeatures, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
+        MobSpawnSettings.Builder mobs = new MobSpawnSettings.Builder();
+        BiomeGenerationSettings.Builder generation = new BiomeGenerationSettings.Builder(placedFeatures, carvers);
+
+        // 荒废井区的地表植被
+        globalOverworldGeneration(generation);
+        BiomeDefaultFeatures.addDefaultOres(generation);
+        BiomeDefaultFeatures.addDefaultSoftDisks(generation);
+        BiomeDefaultFeatures.addDefaultSprings(generation);
+        BiomeDefaultFeatures.addPlainGrass(generation);
+        BiomeDefaultFeatures.addBushes(generation);
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, FLTPlacedFeatures.FLOWER_FAR_LANDS_PLAINS);
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, FLTPlacedFeatures.WALL_OF_BLOOM_GRASS);
+        BiomeDefaultFeatures.addDefaultMushrooms(generation);
+        BiomeDefaultFeatures.addDefaultExtraVegetation(generation, true);
+
+        // 立方树：每层计数，从井底到井口每一层都有机会长
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, FLTPlacedFeatures.CUBE_WELLS_TREES);
+
+        BiomeDefaultFeatures.plainsSpawns(mobs);
+        BiomeDefaultFeatures.monsters(mobs, 100, 25, 100, 100, false);
+        mobs.creatureGenerationProbability(0.1F);
+
+        // 橙色的草与橙红的树叶
+        return baseBiome(0.8F, 0.4F)
+                .setAttribute(EnvironmentAttributes.BACKGROUND_MUSIC, new BackgroundMusic(FLTMusics.createMusic(FLTSoundEvents.MUSIC_FAR_LANDS_UNIVERSAL)))
+                .specialEffects(new BiomeSpecialEffects.Builder()
+                        .waterColor(0x5DB7EF)
+                        .grassColorOverride(0xE08B2E)
+                        .foliageColorOverride(0xE35438)
                         .build())
                 .mobSpawnSettings(mobs.build())
                 .generationSettings(generation.build())

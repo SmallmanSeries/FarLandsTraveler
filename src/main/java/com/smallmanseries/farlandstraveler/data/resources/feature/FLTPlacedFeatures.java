@@ -108,7 +108,9 @@ public class FLTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> CRIMSON_STONE_CEILING_CRYSTALS = createKey("crimson_stone_ceiling_crystals");
     public static final ResourceKey<PlacedFeature> CRIMSON_STONE_SINGLE_CRYSTAL = createKey("crimson_stone_single_crystal");
 
-    // 矿工之井：废弃矿道片段
+    // 天井生物群系
+    public static final ResourceKey<PlacedFeature> CUBE_TREE = createKey("cube_tree");
+    public static final ResourceKey<PlacedFeature> CUBE_WELLS_TREES = createKey("cube_wells_trees");
     public static final ResourceKey<PlacedFeature> MINERS_WELLS_MINESHAFT = createKey("miners_wells_mineshaft");
 
     public static ResourceKey<PlacedFeature> createKey(String name) {
@@ -698,6 +700,20 @@ public class FLTPlacedFeatures {
                 PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
                 CountPlacement.of(UniformInt.of(1, 5)),
                 RandomOffsetPlacement.of(ClampedNormalInt.of(0.0F, 3.0F, -10, 10), ClampedNormalInt.of(0.0F, 0.6F, -2, 2)),
+                BiomeFilter.biome()
+        );
+
+        // 立方之井 --------------------------
+        Holder<ConfiguredFeature<?, ?>> cubeTree = configuredFeatures.getOrThrow(FLTConfiguredFeatures.CUBE_TREE);
+        PlacementUtils.register(context, CUBE_TREE, cubeTree, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
+
+        // 立方树：和樱花瀑布同一套“每层计数”的放法，所以从井底到井口每一层都有机会长树
+        PlacementUtils.register(
+                context,
+                CUBE_WELLS_TREES,
+                cubeTree,
+                CountOnEveryLayerPlacement.of(2),
+                BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE),
                 BiomeFilter.biome()
         );
 

@@ -123,7 +123,8 @@ public class FLTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> CRIMSON_STONE_CEILING_CRYSTALS = createKey("crimson_stone_ceiling_crystals");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CRIMSON_STONE_SINGLE_CRYSTAL = createKey("crimson_stone_single_crystal");
 
-    // 矿工之井：废弃矿道片段
+    // 天井生物群系
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CUBE_TREE = createKey("cube_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MINERS_WELLS_MINESHAFT = createKey("miners_wells_mineshaft");
 
     private static ResourceKey<ConfiguredFeature<?, ?>> createKey(String name) {
