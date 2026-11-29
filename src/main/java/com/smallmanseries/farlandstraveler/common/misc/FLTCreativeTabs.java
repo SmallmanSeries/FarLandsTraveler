@@ -35,11 +35,11 @@ public class FLTCreativeTabs {
     // 建筑方块
     public static final Supplier<CreativeModeTab> FLT_BUILDING_BLOCKS = TABS.register("flt_building_blocks", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.farlandstraveler.flt_building_blocks"))
-            .icon(() -> new ItemStack(FLTItems.TEST_ITEM.get()))
+            .icon(() -> new ItemStack(FLTBlocks.ANCIENT_BRICKS.get()))
             .withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
             .withTabsAfter(Identifier.fromNamespaceAndPath(FarLandsTraveler.MODID, "flt_test"))
             .displayItems(((itemDisplayParameters, output) -> {
-                output.accept(FLTItems.TEST_ITEM);
+                output.accept(FLTBlocks.ANCIENT_BRICKS);
             }))
             .build());
     // 自然方块

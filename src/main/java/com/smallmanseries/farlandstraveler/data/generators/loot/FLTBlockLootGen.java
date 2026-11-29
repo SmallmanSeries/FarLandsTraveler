@@ -44,6 +44,9 @@ public class FLTBlockLootGen extends BlockLootSubProvider {
         this.dropSelf(FLTBlocks.ANCIENT_STONE.get());
         this.add(FLTBlocks.ANCIENT_GRASS_BLOCK.get(), block -> this.createSingleItemTableWithSilkTouch(block, Blocks.DIRT));
 
+        // 建筑方块
+        this.dropSelf(FLTBlocks.ANCIENT_BRICKS.get());
+
         // 树木
         this.add(FLTBlocks.ANCIENT_LEAVES.get(), block -> this.createSilkTouchOrShearsDispatchTable(
                 block,
@@ -58,7 +61,6 @@ public class FLTBlockLootGen extends BlockLootSubProvider {
                                 ANCIENT_LEAVES_SAPLING_CHANCES)
                 )
         ));
-
         this.dropSelf(FLTBlocks.ANCIENT_LOG.get());
 
         // 小型花

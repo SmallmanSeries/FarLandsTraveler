@@ -43,6 +43,7 @@
   "block.farlandstraveler.ancient_leaves": "远古树叶",
   "block.farlandstraveler.ancient_log": "远古原木",
   "block.farlandstraveler.ancient_sapling": "远古树苗",
+  "block.farlandstraveler.ancient_bricks": "远古砖块",
   "item.farlandstraveler.test_item": "占位符",
   "item.farlandstraveler.fake_chunk_marker": "假区块标记器",
   "item.farlandstraveler.spawn_test_entity": "生成 测试生物",

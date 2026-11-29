@@ -60,6 +60,11 @@ public class FLTModelGen extends ModelProvider {
         blockModels.createTrivialBlock(FLTBlocks.ANCIENT_MOSS_BLOCK.get(), FLTTexturedModels.CUBE_ANCIENT);
         blockModels.createTrivialBlock(FLTBlocks.ANCIENT_STONE.get(), FLTTexturedModels.CUBE_ANCIENT);
         this.createGrassBlocks(blockModels);
+
+        // 建筑方块
+        blockModels.createTrivialCube(FLTBlocks.ANCIENT_BRICKS.get());
+
+        // 树木
         blockModels.woodProvider(FLTBlocks.ANCIENT_LOG.get()).logWithHorizontal(FLTBlocks.ANCIENT_LOG.get());
         blockModels.createTrivialBlock(FLTBlocks.ANCIENT_LEAVES.get(), TexturedModel.LEAVES);
 

@@ -38,10 +38,12 @@ public class FLTBlocks {
                     .instrument(NoteBlockInstrument.BASEDRUM)
                     .requiresCorrectToolForDrops()
                     .strength(1346237208F, 30071926F)
-                    .noLootTable());
+                    .noLootTable()
+    );
 
     public static final DeferredBlock<Block> INVALID_BLOCK = registerBlockItem("invalid_block", Block::new,
-            () -> BlockBehaviour.Properties.of().noLootTable());
+            () -> BlockBehaviour.Properties.of().noLootTable()
+    );
 
     // 地表方块
     public static final DeferredBlock<Block> GLOWING_OBSIDIAN = registerBlockItem("glowing_obsidian", Block::new,
@@ -52,13 +54,15 @@ public class FLTBlocks {
                     .lightLevel((state) -> 12)
                     .pushReaction(PushReaction.BLOCK)
                     .strength(50.0F, 1200.0F)
-                    .sound(FLTSoundTypes.PE_STONE));
+                    .sound(FLTSoundTypes.PE_STONE)
+    );
 
     public static final DeferredBlock<Block> ANCIENT_MOSS_BLOCK = registerBlockItemWithLore("ancient_moss_block", Block::new,
             () -> BlockBehaviour.Properties.of()
                     .mapColor(MapColor.GRASS)
                     .strength(0.6F)
-                    .sound(FLTSoundTypes.CLASSIC_GRASS));
+                    .sound(FLTSoundTypes.CLASSIC_GRASS)
+    );
 
     public static final DeferredBlock<Block> ANCIENT_STONE = registerBlockItem("ancient_stone", Block::new,
             () -> BlockBehaviour.Properties.of()
@@ -66,22 +70,34 @@ public class FLTBlocks {
                     .instrument(NoteBlockInstrument.BASEDRUM)
                     .requiresCorrectToolForDrops()
                     .strength(1.5F, 6.0F)
-                    .sound(FLTSoundTypes.CLASSIC_STONE));
+                    .sound(FLTSoundTypes.CLASSIC_STONE)
+    );
 
     public static final DeferredBlock<Block> ANCIENT_GRASS_BLOCK = registerBlockItemWithLore("ancient_grass_block", AncientGrassBlock::new,
             () -> BlockBehaviour.Properties.of()
                     .mapColor(MapColor.GRASS)
                     .strength(0.6F)
-                    .sound(FLTSoundTypes.CLASSIC_GRASS));
+                    .sound(FLTSoundTypes.CLASSIC_GRASS)
+    );
 
     // 地底方块
 
     // 矿石
 
+    // 建筑方块
+    public static final DeferredBlock<Block> ANCIENT_BRICKS = registerBlockItem("ancient_bricks", Block::new,
+            () -> leavesProperties(FLTSoundTypes.CLASSIC_STONE)
+    );
+
     // 树木及其制品（顺序：原木、木、去皮原木、去皮木、木板、楼梯、台阶、栅栏、栅栏门、门、活板门、压力板、按钮、树叶、繁花树叶（若有）、垂藤（若有）、光体（如白玉树晶）、其他）
     // 远古树（人类称呼） / 圣树（边境人的称呼）
     public static final DeferredBlock<Block> ANCIENT_LEAVES = registerBlockItem("ancient_leaves", p -> new TintedParticleLeavesBlock(0F, p),
-            () -> leavesProperties(FLTSoundTypes.CLASSIC_GRASS)
+            () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_RED)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+                    .requiresCorrectToolForDrops()
+                    .strength(2.0F, 6.0F)
+                    .sound(FLTSoundTypes.CLASSIC_STONE)
     );
 
     public static final DeferredBlock<Block> ANCIENT_LOG = registerBlockItem("ancient_log", RotatedPillarBlock::new,
