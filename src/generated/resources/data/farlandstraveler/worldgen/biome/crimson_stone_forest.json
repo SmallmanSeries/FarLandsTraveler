@@ -19,6 +19,7 @@
   "creature_spawn_probability": 0.0,
   "downfall": 0.4,
   "effects": {
+    "foliage_color": "#5e2b24",
     "grass_color": "#6b332b",
     "water_color": "#8f4444"
   },

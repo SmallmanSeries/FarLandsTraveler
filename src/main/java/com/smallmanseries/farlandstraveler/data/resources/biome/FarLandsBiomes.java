@@ -611,6 +611,7 @@ public class FarLandsBiomes {
                 .specialEffects(new BiomeSpecialEffects.Builder()
                         .waterColor(0x8F4444)
                         .grassColorOverride(0x6B332B)
+                        .foliageColorOverride(0x5E2B24)
                         .build())
                 .mobSpawnSettings(mobs.build())
                 .generationSettings(generation.build())
