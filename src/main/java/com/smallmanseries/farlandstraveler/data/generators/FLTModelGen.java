@@ -36,7 +36,7 @@ public class FLTModelGen extends ModelProvider {
 
         blockModels.createGrassLikeBlock(
                 FLTBlocks.ANCIENT_GRASS_BLOCK.get(),
-                BlockModelGenerators.createRotatedVariants(
+                BlockModelGenerators.variant(
                         BlockModelGenerators.plainModel(
                                 TexturedModel.CUBE_TOP_BOTTOM
                                         .get(FLTBlocks.ANCIENT_GRASS_BLOCK.get())
