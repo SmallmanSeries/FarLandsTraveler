@@ -35,6 +35,8 @@ public class FLTPlacedFeatures {
     public static final ResourceKey<PlacedFeature> FANCY_BOLDER_TREE = createKey("fancy_bolder_tree");
     public static final ResourceKey<PlacedFeature> OPAL_TREE = createKey("opal_tree");
     public static final ResourceKey<PlacedFeature> ANCIENT_TREE_CHECKED = createKey("ancient_tree_checked");
+    public static final ResourceKey<PlacedFeature> RARE_INVERTED_TREES = createKey("rare_inverted_trees");
+    public static final ResourceKey<PlacedFeature> RARE_VOIDVIOLET = createKey("rare_voidviolet");
 
     // 边境之地边缘装饰
     public static final ResourceKey<PlacedFeature> FLOWER_CHERRY_WALL_OF_BLOOM = createKey("flower_cherry_wall_of_bloom");
@@ -355,6 +357,30 @@ public class FLTPlacedFeatures {
                 HeightRangePlacement.uniform(VerticalAnchor.absolute(72), VerticalAnchor.absolute(250)),
                 EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.hasSturdyFace(Direction.DOWN), BlockPredicate.ONLY_IN_AIR_PREDICATE, 12),
                 RandomOffsetPlacement.vertical(ConstantInt.of(-1)),
+                BiomeFilter.biome()
+        );
+
+        // 稀有倒树
+        PlacementUtils.register(
+                context,
+                RARE_INVERTED_TREES,
+                configuredFeatures.getOrThrow(FLTConfiguredFeatures.RARE_INVERTED_TREES),
+                RarityFilter.onAverageOnceEvery(320),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP,
+                PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING),
+                BiomeFilter.biome()
+        );
+
+        // 稀有玄紫树
+        PlacementUtils.register(
+                context,
+                RARE_VOIDVIOLET,
+                configuredFeatures.getOrThrow(FLTConfiguredFeatures.VOIDVIOLET),
+                RarityFilter.onAverageOnceEvery(480),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP,
+                PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING),
                 BiomeFilter.biome()
         );
 

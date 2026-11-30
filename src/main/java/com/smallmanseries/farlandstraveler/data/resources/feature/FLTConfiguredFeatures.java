@@ -27,6 +27,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -56,6 +58,7 @@ public class FLTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> FANCY_BOLDER_TREE = createKey("fancy_bolder_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> OPAL_TREE = createKey("opal_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ANCIENT_TREE = createKey("ancient_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> RARE_INVERTED_TREES = createKey("rare_inverted_trees");
 
     // 边境之地边缘装饰
     public static final ResourceKey<ConfiguredFeature<?, ?>> WALL_OF_BLOOM_BUSH = createKey("wall_of_bloom_bush");
@@ -122,8 +125,6 @@ public class FLTConfiguredFeatures {
     // 边境圣域
     public static final ResourceKey<ConfiguredFeature<?, ?>> HOLY_LANDS_ROSES = createKey("holy_lands_roses");
     public static final ResourceKey<ConfiguredFeature<?, ?>> HOLY_LANDS_DANDELIONS = createKey("holy_lands_dandelions");
-
-    // 至高圣境：远古石柱、黑曜石墙
     public static final ResourceKey<ConfiguredFeature<?, ?>> ANCIENT_PILLAR = createKey("ancient_pillar");
     public static final ResourceKey<ConfiguredFeature<?, ?>> OBSIDIAN_WALL = createKey("obsidian_wall");
 
@@ -309,6 +310,17 @@ public class FLTConfiguredFeatures {
                         Direction.DOWN,
                         BlockPredicate.ONLY_IN_AIR_PREDICATE,
                         true
+                )
+        );
+
+        // 通用倒树
+        FeatureUtils.register(
+                context,
+                RARE_INVERTED_TREES,
+                Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(
+                        List.of(new WeightedPlacedFeature(tallInvertedBolder, 0.25F)),
+                        invertedBolder
                 )
         );
 

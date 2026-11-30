@@ -334,6 +334,10 @@ public class FarLandsBiomes {
             generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, FLTPlacedFeatures.STARLIT_PLAINS_GLOWSTONE);
         }
 
+        // 极小概率的倒树与玄紫树
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, FLTPlacedFeatures.RARE_INVERTED_TREES);
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, FLTPlacedFeatures.RARE_VOIDVIOLET);
+
         BiomeDefaultFeatures.addDefaultMushrooms(generation);
         BiomeDefaultFeatures.addDefaultExtraVegetation(generation, true);
 
@@ -361,6 +365,9 @@ public class FarLandsBiomes {
 
         globalOverworldGeneration(generation);
         BiomeDefaultFeatures.addDefaultSprings(generation);
+
+        // 极小概率的玄紫树
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, FLTPlacedFeatures.RARE_VOIDVIOLET);
 
         // 只生成树干的无叶树
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, FLTPlacedFeatures.LEAFLESS_FOREST_TREES);
@@ -423,6 +430,7 @@ public class FarLandsBiomes {
         // 空岛必须排在擎天树之后，否则读不到本区块刚生成的树冠
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, FLTPlacedFeatures.SKY_REACHING_FOREST_ISLANDS);
 
+        // 擎天森林没有玄紫树，因为擎天树和玄紫树是对应的两个树种，可以理解为这两种树是一体两面
         BiomeDefaultFeatures.addDefaultFlowers(generation);
         BiomeDefaultFeatures.addGiantTaigaVegetation(generation);
         BiomeDefaultFeatures.addDefaultMushrooms(generation);
@@ -453,6 +461,9 @@ public class FarLandsBiomes {
 
         BiomeDefaultFeatures.addDefaultOres(generation);
         BiomeDefaultFeatures.addDefaultSoftDisks(generation);
+
+        // 极小概率的玄紫树
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, FLTPlacedFeatures.RARE_VOIDVIOLET);
 
         // 树先长、花后铺：花按地表高度图放置，树冠底下的那一列会被花自己的存活判定挡掉
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, FLTPlacedFeatures.FLOWER_LANDS_TREES);
@@ -672,6 +683,9 @@ public class FarLandsBiomes {
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, FLTPlacedFeatures.WALL_OF_BLOOM_GRASS);
         BiomeDefaultFeatures.addDefaultMushrooms(generation);
         BiomeDefaultFeatures.addDefaultExtraVegetation(generation, true);
+
+        // 极小概率的玄紫树
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, FLTPlacedFeatures.RARE_VOIDVIOLET);
 
         // 立方树：每层计数，从井底到井口每一层都有机会长
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, FLTPlacedFeatures.CUBE_WELLS_TREES);
