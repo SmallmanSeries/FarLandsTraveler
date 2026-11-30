@@ -43,6 +43,9 @@ public class FLTBiomeTagGen extends BiomeTagsProvider {
         this.tag(FLTTags.Biomes.HAS_STRUCTURE_HEROBRINE_RUINS).add(
                 FLTBiomes.LEAFLESS_FOREST
         );
+        this.tag(FLTTags.Biomes.HAS_STRUCTURE_BRICK_PYRAMID).add(
+                FLTBiomes.HOLY_LANDS
+        );
         this.tag(FLTTags.Biomes.HAS_STRUCTURE_NETHER_TOWER).add(
                 FLTBiomes.CRIMSON_STONE_FOREST
         );

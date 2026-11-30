@@ -50,6 +50,9 @@ public class FLTStructureData {
     public static final ResourceKey<Structure> HEROBRINE_PYRAMID = createKey("ruins/herobrine_pyramid");
     public static final ResourceKey<Structure> HEROBRINE_MINESHAFT = createKey("ruins/herobrine_mineshaft");
 
+    // 红砖金字塔
+    public static final ResourceKey<Structure> BRICK_PYRAMID = createKey("brick_pyramid");
+
     // 下界塔：绯红石林里的远古遗迹，固定生成在世界底部往上 5 格
     public static final ResourceKey<Structure> NETHER_TOWER = createKey("nether_tower");
 
@@ -226,6 +229,27 @@ public class FLTStructureData {
                         ConstantHeight.of(VerticalAnchor.absolute(0)),
                         true,
                         Optional.of(Heightmap.Types.WORLD_SURFACE_WG),
+                        new JigsawStructure.MaxDistance(6),
+                        List.of(),
+                        JigsawStructure.DEFAULT_DIMENSION_PADDING,
+                        JigsawStructure.DEFAULT_LIQUID_SETTINGS
+                )
+        );
+
+        // 红砖金字塔。目前只有个壳子，房间后续补充
+        context.register(
+                BRICK_PYRAMID,
+                new JigsawStructure(
+                        new Structure.StructureSettings.Builder(biomes.getOrThrow(FLTTags.Biomes.HAS_STRUCTURE_BRICK_PYRAMID))
+                                .generationStep(GenerationStep.Decoration.SURFACE_STRUCTURES)
+                                .terrainAdapation(TerrainAdjustment.BEARD_THIN)
+                                .build(),
+                        templates.getOrThrow(BrickPyramidPools.PYRAMID),
+                        Optional.of(Identifier.fromNamespaceAndPath(FarLandsTraveler.MODID, "brick_pyramid_anchor")),
+                        1,
+                        ConstantHeight.of(VerticalAnchor.absolute(256)), // todo 关联世界高度
+                        true,
+                        Optional.empty(),
                         new JigsawStructure.MaxDistance(6),
                         List.of(),
                         JigsawStructure.DEFAULT_DIMENSION_PADDING,
