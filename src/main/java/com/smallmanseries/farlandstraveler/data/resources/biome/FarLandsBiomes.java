@@ -681,11 +681,12 @@ public class FarLandsBiomes {
         BiomeDefaultFeatures.addBushes(generation);
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, FLTPlacedFeatures.FLOWER_FAR_LANDS_PLAINS);
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, FLTPlacedFeatures.WALL_OF_BLOOM_GRASS);
-        BiomeDefaultFeatures.addDefaultMushrooms(generation);
-        BiomeDefaultFeatures.addDefaultExtraVegetation(generation, true);
 
         // 极小概率的玄紫树
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, FLTPlacedFeatures.RARE_VOIDVIOLET);
+
+        BiomeDefaultFeatures.addDefaultMushrooms(generation);
+        BiomeDefaultFeatures.addDefaultExtraVegetation(generation, true);
 
         // 立方树：每层计数，从井底到井口每一层都有机会长
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, FLTPlacedFeatures.CUBE_WELLS_TREES);
