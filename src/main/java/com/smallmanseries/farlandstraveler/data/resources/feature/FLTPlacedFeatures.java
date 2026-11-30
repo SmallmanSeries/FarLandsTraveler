@@ -152,7 +152,7 @@ public class FLTPlacedFeatures {
         Holder<ConfiguredFeature<?, ?>> woodLandsTallInvertedBolder = configuredFeatures.getOrThrow(FLTConfiguredFeatures.WOOD_LANDS_TALL_INVERTED_BOLDER);
         Holder<ConfiguredFeature<?, ?>> woodLandsTallBolder = configuredFeatures.getOrThrow(FLTConfiguredFeatures.WOOD_LANDS_TALL_BOLDER);
         Holder<ConfiguredFeature<?, ?>> imaginarbor = configuredFeatures.getOrThrow(FLTConfiguredFeatures.IMAGINARBOR);
-        Holder<ConfiguredFeature<?, ?>> voidviolet = configuredFeatures.getOrThrow(FLTConfiguredFeatures.VOIDVIOLET);
+        Holder<ConfiguredFeature<?, ?>> voidvioletLeafLitter = configuredFeatures.getOrThrow(FLTConfiguredFeatures.VOIDVIOLET_LEAF_LITTER);
         Holder<ConfiguredFeature<?, ?>> woodLandsTreeOnTree = configuredFeatures.getOrThrow(FLTConfiguredFeatures.WOOD_LANDS_TREE_ON_TREE);
         Holder<ConfiguredFeature<?, ?>> woodLandsFlowers = configuredFeatures.getOrThrow(FLTConfiguredFeatures.WOOD_LANDS_FLOWERS);
         Holder<ConfiguredFeature<?, ?>> woodLandsNormalTrees = configuredFeatures.getOrThrow(FLTConfiguredFeatures.WOOD_LANDS_NORMAL_TREES);
@@ -376,7 +376,7 @@ public class FLTPlacedFeatures {
         PlacementUtils.register(
                 context,
                 RARE_VOIDVIOLET,
-                configuredFeatures.getOrThrow(FLTConfiguredFeatures.VOIDVIOLET),
+                voidvioletLeafLitter,
                 RarityFilter.onAverageOnceEvery(480),
                 InSquarePlacement.spread(),
                 PlacementUtils.HEIGHTMAP,
@@ -388,7 +388,7 @@ public class FLTPlacedFeatures {
         // 特殊树种的“裸”放置：不附加任何放置修饰器，位置完全由外层的树种选择器决定
         PlacementUtils.register(context, WOOD_LANDS_TALL_BOLDER, woodLandsTallBolder, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
         PlacementUtils.register(context, IMAGINARBOR, imaginarbor, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
-        PlacementUtils.register(context, VOIDVIOLET, voidviolet, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
+        PlacementUtils.register(context, VOIDVIOLET, voidvioletLeafLitter, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
         PlacementUtils.register(context, WOOD_LANDS_TREE_ON_TREE, woodLandsTreeOnTree, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
 
         // 普通树种的“裸”放置：只带树苗存活判定，与原版 oak_checked 等保持一致

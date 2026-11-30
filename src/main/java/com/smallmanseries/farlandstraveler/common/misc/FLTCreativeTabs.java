@@ -30,6 +30,7 @@ public class FLTCreativeTabs {
                 output.accept(FLTItems.SPAWN_TEST_ENTITY);
                 output.accept(FLTBlocks.TEST_BLOCK);
                 output.accept(FLTBlocks.INVALID_BLOCK);
+                output.accept(FLTBlocks.INVALID_PLANE);
             }))
             .build());
     // 建筑方块

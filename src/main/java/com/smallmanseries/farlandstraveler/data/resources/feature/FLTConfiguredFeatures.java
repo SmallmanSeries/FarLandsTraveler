@@ -25,6 +25,7 @@ import net.minecraft.util.random.WeightedList;
 import net.minecraft.util.valueproviders.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeafLitterBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
@@ -74,6 +75,7 @@ public class FLTConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> WOOD_LANDS_TALL_BOLDER = createKey("wood_lands_tall_bolder");
     public static final ResourceKey<ConfiguredFeature<?, ?>> IMAGINARBOR = createKey("imaginarbor");
     public static final ResourceKey<ConfiguredFeature<?, ?>> VOIDVIOLET = createKey("voidviolet");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> VOIDVIOLET_LEAF_LITTER = createKey("voidviolet_leaf_litter");
     public static final ResourceKey<ConfiguredFeature<?, ?>> WOOD_LANDS_INVERTED_BOLDER = createKey("wood_lands_inverted_bolder");
     public static final ResourceKey<ConfiguredFeature<?, ?>> WOOD_LANDS_TALL_INVERTED_BOLDER = createKey("wood_lands_tall_inverted_bolder");
     public static final ResourceKey<ConfiguredFeature<?, ?>> WOOD_LANDS_TREE_ON_TREE = createKey("wood_lands_tree_on_tree");
@@ -181,6 +183,9 @@ public class FLTConfiguredFeatures {
         );
         PlaceOnGroundDecorator thickLeafLitter = new PlaceOnGroundDecorator(
                 150, 2, 2, new WeightedStateProvider(VegetationFeatures.leafLitterPatchBuilder(1, 4))
+        );
+        PlaceOnGroundDecorator voidVioletLeafLitter = new PlaceOnGroundDecorator(
+                128, 3, 2, new WeightedStateProvider(segmentedBlockPatch(FLTBlocks.INVALID_PLANE.get(), 1, 4, LeafLitterBlock.AMOUNT, LeafLitterBlock.FACING))
         );
 
         // 边境平原花的配置
@@ -364,6 +369,20 @@ public class FLTConfiguredFeatures {
                         new SpruceFoliagePlacer(UniformInt.of(2, 3), UniformInt.of(0, 2), UniformInt.of(1, 2)),
                         new TwoLayersFeatureSize(2, 0, 2)
                 ).build()
+        );
+
+        // 带落叶堆的玄紫树
+        FeatureUtils.register(
+                context,
+                VOIDVIOLET_LEAF_LITTER,
+                Feature.TREE,
+                new TreeConfiguration.TreeConfigurationBuilder(
+                        BlockStateProvider.simple(FLTBlocks.INVALID_BLOCK.get()),
+                        new StraightTrunkPlacer(5, 2, 1),
+                        BlockStateProvider.simple(FLTBlocks.INVALID_BLOCK.get()),
+                        new SpruceFoliagePlacer(UniformInt.of(2, 3), UniformInt.of(0, 2), UniformInt.of(1, 2)),
+                        new TwoLayersFeatureSize(2, 0, 2)
+                ).ignoreVines().decorators(List.of(voidVioletLeafLitter)).build()
         );
 
         // 倒树
@@ -1021,6 +1040,28 @@ public class FLTConfiguredFeatures {
                 )
         );
 
+    }
+
+    /**
+     * 生成一个落叶堆装饰器
+     *
+     * @param block             用于组成落叶堆的方块（一般是与枯叶堆类似的，一格能放多个的方块）
+     * @param minState          最少一格放几个
+     * @param maxState          最多一格放几个
+     * @param amountProperty    该方块用来规定一个方块里放几个的属性
+     * @param directionProperty 该方块的朝向属性
+     * @return 落叶堆装饰器
+     */
+    private static WeightedList.Builder<BlockState> segmentedBlockPatch(Block block, int minState, int maxState, IntegerProperty amountProperty, EnumProperty<Direction> directionProperty) {
+        WeightedList.Builder<BlockState> segmentedBlocks = WeightedList.builder();
+
+        for (int amount = minState; amount <= maxState; ++amount) {
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                segmentedBlocks.add(block.defaultBlockState().setValue(amountProperty, amount).setValue(directionProperty, direction), 1);
+            }
+        }
+
+        return segmentedBlocks;
     }
 
     /**

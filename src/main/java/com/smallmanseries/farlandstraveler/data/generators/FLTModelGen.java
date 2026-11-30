@@ -55,6 +55,7 @@ public class FLTModelGen extends ModelProvider {
         blockModels.createTrivialCube(FLTBlocks.TEST_BLOCK.get());
         // 无效方块
         blockModels.createTrivialCube(FLTBlocks.INVALID_BLOCK.get());
+        blockModels.createLeafLitter(FLTBlocks.INVALID_PLANE.get());
         // 地表方块
         blockModels.createTrivialCube(FLTBlocks.GLOWING_OBSIDIAN.get());
         blockModels.createTrivialBlock(FLTBlocks.ANCIENT_MOSS_BLOCK.get(), FLTTexturedModels.CUBE_ANCIENT);

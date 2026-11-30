@@ -45,6 +45,14 @@ public class FLTBlocks {
             () -> BlockBehaviour.Properties.of().noLootTable()
     );
 
+    public static final DeferredBlock<Block> INVALID_PLANE = registerBlockItem("invalid_plane", LeafLitterBlock::new,
+            () -> BlockBehaviour.Properties.of()
+                    .replaceable()
+                    .noCollision()
+                    .pushReaction(PushReaction.DESTROY)
+                    .noLootTable()
+    );
+
     // 地表方块
     public static final DeferredBlock<Block> GLOWING_OBSIDIAN = registerBlockItem("glowing_obsidian", Block::new,
             () -> BlockBehaviour.Properties.of()
