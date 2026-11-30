@@ -1032,7 +1032,7 @@ public class FLTConfiguredFeatures {
                 new MineshaftFragmentConfiguration(
                         BlockStateProvider.simple(Blocks.OAK_PLANKS),
                         BlockStateProvider.simple(Blocks.OAK_FENCE),
-                        UniformInt.of(16, 20),
+                        UniformInt.of(10, 16),
                         UniformInt.of(3, 6),
                         8,
                         0.6F,
