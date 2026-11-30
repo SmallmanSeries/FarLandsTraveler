@@ -86,18 +86,18 @@ public class FLTBlocks {
 
     // 建筑方块
     public static final DeferredBlock<Block> ANCIENT_BRICKS = registerBlockItem("ancient_bricks", Block::new,
-            () -> leavesProperties(FLTSoundTypes.CLASSIC_STONE)
-    );
-
-    // 树木及其制品（顺序：原木、木、去皮原木、去皮木、木板、楼梯、台阶、栅栏、栅栏门、门、活板门、压力板、按钮、树叶、繁花树叶（若有）、垂藤（若有）、光体（如白玉树晶）、其他）
-    // 远古树（人类称呼） / 圣树（边境人的称呼）
-    public static final DeferredBlock<Block> ANCIENT_LEAVES = registerBlockItem("ancient_leaves", p -> new TintedParticleLeavesBlock(0F, p),
             () -> BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_RED)
                     .instrument(NoteBlockInstrument.BASEDRUM)
                     .requiresCorrectToolForDrops()
                     .strength(2.0F, 6.0F)
                     .sound(FLTSoundTypes.CLASSIC_STONE)
+    );
+
+    // 树木及其制品（顺序：原木、木、去皮原木、去皮木、木板、楼梯、台阶、栅栏、栅栏门、门、活板门、压力板、按钮、树叶、繁花树叶（若有）、垂藤（若有）、光体（如白玉树晶）、其他）
+    // 远古树（人类称呼） / 圣树（边境人的称呼）
+    public static final DeferredBlock<Block> ANCIENT_LEAVES = registerBlockItem("ancient_leaves", p -> new TintedParticleLeavesBlock(0F, p),
+            () -> leavesProperties(FLTSoundTypes.CLASSIC_GRASS)
     );
 
     public static final DeferredBlock<Block> ANCIENT_LOG = registerBlockItem("ancient_log", RotatedPillarBlock::new,
