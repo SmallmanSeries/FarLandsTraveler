@@ -1,0 +1,54 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "farlandstraveler:herobrine_constructions/tunnel_stairs",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "farlandstraveler:herobrine_constructions/tunnel_short",
+        "processors": "farlandstraveler:herobrine_constructions/tunnel_torches",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "farlandstraveler:herobrine_constructions/tunnel_middle",
+        "processors": "farlandstraveler:herobrine_constructions/tunnel_torches",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "farlandstraveler:herobrine_constructions/tunnel_long",
+        "processors": "farlandstraveler:herobrine_constructions/tunnel_torches",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "farlandstraveler:herobrine_constructions/tunnel_crossing",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

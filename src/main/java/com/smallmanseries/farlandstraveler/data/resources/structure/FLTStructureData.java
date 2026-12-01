@@ -48,7 +48,7 @@ public class FLTStructureData {
 
     // herobrine遗迹：小型金字塔与矿道（暂用探境者基地的木屋和圆石屋模板占位）
     public static final ResourceKey<Structure> HEROBRINE_PYRAMID = createKey("ruins/herobrine_pyramid");
-    public static final ResourceKey<Structure> HEROBRINE_MINESHAFT = createKey("ruins/herobrine_mineshaft");
+    public static final ResourceKey<Structure> HEROBRINE_TUNNEL = createKey("ruins/herobrine_tunnel");
 
     // 红砖金字塔
     public static final ResourceKey<Structure> BRICK_PYRAMID = createKey("brick_pyramid");
@@ -196,17 +196,18 @@ public class FLTStructureData {
                 )
         );
 
+        // herobrine的建筑
         context.register(
                 HEROBRINE_PYRAMID,
                 new JigsawStructure(
-                        new Structure.StructureSettings.Builder(biomes.getOrThrow(FLTTags.Biomes.HAS_STRUCTURE_HEROBRINE_RUINS))
+                        new Structure.StructureSettings.Builder(biomes.getOrThrow(FLTTags.Biomes.HAS_STRUCTURE_HEROBRINE_CONSTRUCTIONS))
                                 .generationStep(GenerationStep.Decoration.SURFACE_STRUCTURES)
                                 .terrainAdapation(TerrainAdjustment.NONE)
                                 .build(),
-                        templates.getOrThrow(ExplorerBasePools.INDEV_WOOD),
-                        Optional.of(Identifier.fromNamespaceAndPath(FarLandsTraveler.MODID, "base_anchor")),
+                        templates.getOrThrow(HerobrineConstructionPools.PYRAMID),
+                        Optional.empty(),
                         1,
-                        ConstantHeight.of(VerticalAnchor.absolute(0)),
+                        ConstantHeight.of(VerticalAnchor.absolute(1)),
                         true,
                         Optional.of(Heightmap.Types.WORLD_SURFACE_WG),
                         new JigsawStructure.MaxDistance(6),
@@ -215,21 +216,20 @@ public class FLTStructureData {
                         JigsawStructure.DEFAULT_LIQUID_SETTINGS
                 )
         );
-
         context.register(
-                HEROBRINE_MINESHAFT,
+                HEROBRINE_TUNNEL,
                 new JigsawStructure(
-                        new Structure.StructureSettings.Builder(biomes.getOrThrow(FLTTags.Biomes.HAS_STRUCTURE_HEROBRINE_RUINS))
+                        new Structure.StructureSettings.Builder(biomes.getOrThrow(FLTTags.Biomes.HAS_STRUCTURE_HEROBRINE_CONSTRUCTIONS))
                                 .generationStep(GenerationStep.Decoration.SURFACE_STRUCTURES)
                                 .terrainAdapation(TerrainAdjustment.NONE)
                                 .build(),
-                        templates.getOrThrow(ExplorerBasePools.INDEV_COBBLESTONE),
-                        Optional.of(Identifier.fromNamespaceAndPath(FarLandsTraveler.MODID, "base_anchor")),
-                        1,
-                        ConstantHeight.of(VerticalAnchor.absolute(0)),
+                        templates.getOrThrow(HerobrineConstructionPools.TUNNEL_START),
+                        Optional.of(Identifier.fromNamespaceAndPath(FarLandsTraveler.MODID, "herobrine_constructions/tunnel_start")),
+                        6,
+                        ConstantHeight.of(VerticalAnchor.absolute(-4)),
                         true,
                         Optional.of(Heightmap.Types.WORLD_SURFACE_WG),
-                        new JigsawStructure.MaxDistance(6),
+                        new JigsawStructure.MaxDistance(100),
                         List.of(),
                         JigsawStructure.DEFAULT_DIMENSION_PADDING,
                         JigsawStructure.DEFAULT_LIQUID_SETTINGS

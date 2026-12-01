@@ -19,6 +19,7 @@ import com.smallmanseries.farlandstraveler.common.worldgen.materialrules.FLTMate
 import com.smallmanseries.farlandstraveler.common.worldgen.structures.FLTStructurePieceType;
 import com.smallmanseries.farlandstraveler.common.worldgen.structures.FLTStructures;
 import com.smallmanseries.farlandstraveler.common.worldgen.structures.placement.FLTStructurePlacements;
+import com.smallmanseries.farlandstraveler.common.worldgen.structures.processor.FLTStructureProcessorTypes;
 import com.smallmanseries.farlandstraveler.data.FLTDataGen;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -49,6 +50,7 @@ public class FarLandsTraveler {
         FLTStructurePlacements.STRUCTURE_PLACEMENTS.register(modEventBus);
         FLTStructures.STRUCTURES.register(modEventBus);
         FLTStructurePieceType.STRUCTURE_PIECES.register(modEventBus);
+        FLTStructureProcessorTypes.PROCESSOR_TYPES.register(modEventBus);
         FLTFeatures.FEATURES.register(modEventBus);
         FLTTrunkPlacers.TRUNK_PLACER_TYPES.register(modEventBus);
         FLTFoliagePlacers.FOLIAGE_PLACER_TYPES.register(modEventBus);

@@ -40,7 +40,7 @@ public class FLTBiomeTagGen extends BiomeTagsProvider {
         this.tag(FLTTags.Biomes.HAS_STRUCTURE_FLYING_HOUSE).add(
                 FLTBiomes.STARLIT_PLAINS
         );
-        this.tag(FLTTags.Biomes.HAS_STRUCTURE_HEROBRINE_RUINS).add(
+        this.tag(FLTTags.Biomes.HAS_STRUCTURE_HEROBRINE_CONSTRUCTIONS).add(
                 FLTBiomes.LEAFLESS_FOREST
         );
         this.tag(FLTTags.Biomes.HAS_STRUCTURE_BRICK_PYRAMID).add(

@@ -97,7 +97,7 @@ public class FLTStructureSets {
         context.register(RUINS_NORMAL, new StructureSet(
                 List.of(
                         StructureSet.entry(structures.getOrThrow(FLTStructureData.HEROBRINE_PYRAMID), 10),
-                        StructureSet.entry(structures.getOrThrow(FLTStructureData.HEROBRINE_MINESHAFT), 8)
+                        StructureSet.entry(structures.getOrThrow(FLTStructureData.HEROBRINE_TUNNEL), 8)
                 ),
                 new RandomSpreadStructurePlacement(16, 6, RandomSpreadType.LINEAR, 29999983)
         ));

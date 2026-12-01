@@ -1,15 +1,14 @@
 {
   "type": "minecraft:jigsaw",
-  "biomes": "#farlandstraveler:has_structure/herobrine_ruins",
+  "biomes": "#farlandstraveler:has_structure/herobrine_constructions",
   "max_distance_from_center": 6,
   "project_start_to_heightmap": "WORLD_SURFACE_WG",
   "size": 1,
   "spawn_overrides": {},
   "start_height": {
-    "absolute": 0
+    "absolute": 1
   },
-  "start_jigsaw_name": "farlandstraveler:base_anchor",
-  "start_pool": "farlandstraveler:explorer_base/indev_wood",
+  "start_pool": "farlandstraveler:herobrine_constructions/pyramid",
   "step": "surface_structures",
   "use_expansion_hack": true
 }

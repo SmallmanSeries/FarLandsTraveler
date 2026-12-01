@@ -1,0 +1,9 @@
+{
+  "processors": [
+    {
+      "chance": 0.8,
+      "processor_type": "farlandstraveler:herobrine_tunnel_torch",
+      "spacing": 4
+    }
+  ]
+}

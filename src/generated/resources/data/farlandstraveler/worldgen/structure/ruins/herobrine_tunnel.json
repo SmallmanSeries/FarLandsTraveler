@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "#farlandstraveler:has_structure/herobrine_constructions",
+  "max_distance_from_center": 100,
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "size": 6,
+  "spawn_overrides": {},
+  "start_height": {
+    "absolute": -4
+  },
+  "start_jigsaw_name": "farlandstraveler:herobrine_constructions/tunnel_start",
+  "start_pool": "farlandstraveler:herobrine_constructions/tunnel_start",
+  "step": "surface_structures",
+  "use_expansion_hack": true
+}

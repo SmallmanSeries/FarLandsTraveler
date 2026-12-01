@@ -42,7 +42,7 @@ public class FLTTags {
         public static final TagKey<Biome> HAS_STRUCTURE_EB_INDEV_COBBLESTONE = createTag("has_structure/explorer_base/indev_cobblestone");
         public static final TagKey<Biome> HAS_STRUCTURE_EB_INDEV_WOOD = createTag("has_structure/explorer_base/indev_wood");
         public static final TagKey<Biome> HAS_STRUCTURE_FLYING_HOUSE = createTag("has_structure/flying_house");
-        public static final TagKey<Biome> HAS_STRUCTURE_HEROBRINE_RUINS = createTag("has_structure/herobrine_ruins");
+        public static final TagKey<Biome> HAS_STRUCTURE_HEROBRINE_CONSTRUCTIONS = createTag("has_structure/herobrine_constructions");
         public static final TagKey<Biome> HAS_STRUCTURE_BRICK_PYRAMID = createTag("has_structure/brick_pyramid");
         public static final TagKey<Biome> HAS_STRUCTURE_NETHER_TOWER = createTag("has_structure/nether_tower");
         public static final TagKey<Biome> SPAWNS_PRIMITIVE_ENDERMAN = createTag("spawns_primitive_enderman");
