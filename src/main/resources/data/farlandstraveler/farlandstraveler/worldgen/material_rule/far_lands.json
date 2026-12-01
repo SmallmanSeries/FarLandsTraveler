@@ -112,43 +112,6 @@
       {
         "type": "minecraft:condition",
         "if_true": {
-          "type": "minecraft:biome",
-          "biome_is": [
-            "farlandstraveler:ice_desert",
-            "farlandstraveler:freezing_desert"
-          ]
-        },
-        "then_run": {
-          "type": "minecraft:sequence",
-          "sequence": [
-            {
-              "type": "minecraft:condition",
-              "if_true": {
-                "type": "minecraft:stone_depth",
-                "add_surface_depth": false,
-                "offset": 0,
-                "secondary_depth_range": 0,
-                "surface_type": "floor"
-              },
-              "then_run": {
-                "type": "minecraft:block",
-                "result_state": {
-                  "Name": "minecraft:sand"
-                }
-              }
-            },
-            {
-              "type": "minecraft:block",
-              "result_state": {
-                "Name": "minecraft:sandstone"
-              }
-            }
-          ]
-        }
-      },
-      {
-        "type": "minecraft:condition",
-        "if_true": {
           "type": "minecraft:stone_depth",
           "add_surface_depth": false,
           "offset": 0,
@@ -171,7 +134,9 @@
                 "if_true": {
                   "type": "minecraft:biome",
                   "biome_is": [
-                    "farlandstraveler:wall_of_sand"
+                    "farlandstraveler:wall_of_sand",
+                    "farlandstraveler:ice_desert",
+                    "farlandstraveler:freezing_desert"
                   ]
                 },
                 "then_run": {
@@ -234,7 +199,9 @@
                     "if_true": {
                       "type": "minecraft:biome",
                       "biome_is": [
-                        "farlandstraveler:wall_of_sand"
+                        "farlandstraveler:wall_of_sand",
+                        "farlandstraveler:ice_desert",
+                        "farlandstraveler:freezing_desert"
                       ]
                     },
                     "then_run": {
@@ -288,7 +255,9 @@
               "if_true": {
                 "type": "minecraft:biome",
                 "biome_is": [
-                  "farlandstraveler:wall_of_sand"
+                  "farlandstraveler:wall_of_sand",
+                  "farlandstraveler:ice_desert",
+                  "farlandstraveler:freezing_desert"
                 ]
               },
               "then_run": {
