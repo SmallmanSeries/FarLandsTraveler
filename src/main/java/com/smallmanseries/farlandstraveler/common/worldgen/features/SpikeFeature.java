@@ -45,8 +45,8 @@ public class SpikeFeature extends Feature<SpikeConfiguration> {
         int width = Math.max(1, Math.round(height * config.widthFactor())) + random.nextInt(2);
         int placed = 0;
 
-        for (int y = 0; y < height; y++) {
-            float scale = (1.0F - (float) y / height) * width;
+        for (int y = -width; y < height; y++) {
+            float scale = y >= 0 ? (1.0F - (float) y / height) * width : width + y;
             int ring = Mth.ceil(scale);
 
             for (int dx = -ring; dx <= ring; dx++) {
