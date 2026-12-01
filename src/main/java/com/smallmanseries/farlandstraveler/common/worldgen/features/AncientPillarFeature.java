@@ -26,7 +26,7 @@ public class AncientPillarFeature extends Feature<AncientPillarConfiguration> {
         AncientPillarConfiguration config = context.config();
 
         // 判断是否在地下
-        if (origin.getY() >= level.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR, origin).getY()) {
+        if (origin.getY() >= level.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG, origin).getY()) {
             return false;
         }
         // 2×2 的地基位置都得能站
