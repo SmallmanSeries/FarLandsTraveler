@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.smallmanseries.farlandstraveler.common.worldgen.features.configurations.CrystalClusterConfiguration;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
@@ -47,7 +48,7 @@ public class CrystalClusterFeature extends Feature<CrystalClusterConfiguration> 
      * @param up     生长方向
      * @param config 配置
      */
-    private static void placeBase(WorldGenLevel level, RandomSource random, BlockPos origin, Direction up,
+    private void placeBase(WorldGenLevel level, RandomSource random, BlockPos origin, Direction up,
                                   CrystalClusterConfiguration config) {
         int baseRadius = config.baseRadius().sample(random);
         int baseDepth = config.baseDepth().sample(random);
@@ -75,7 +76,7 @@ public class CrystalClusterFeature extends Feature<CrystalClusterConfiguration> 
                         break;
                     }
                     if (level.ensureCanWrite(cursor)) {
-                        level.setBlock(cursor, config.baseBlock().getState(level, random, cursor), 2);
+                        this.safeSetBlock(level, cursor, config.baseBlock().getState(level, random, cursor), Feature.isReplaceable(BlockTags.FEATURES_CANNOT_REPLACE));
                     }
                     cursor.move(down);
                 }
@@ -94,7 +95,7 @@ public class CrystalClusterFeature extends Feature<CrystalClusterConfiguration> 
      * @param block  晶体的方块提供器
      * @return 至少放下了一格晶体就返回 true
      */
-    private static boolean placeColumn(WorldGenLevel level, RandomSource random, BlockPos start, Direction up,
+    private boolean placeColumn(WorldGenLevel level, RandomSource random, BlockPos start, Direction up,
                                        int height, BlockStateProvider block) {
         Direction down = up.getOpposite();
         BlockPos.MutableBlockPos cursor = start.mutable();
@@ -111,7 +112,7 @@ public class CrystalClusterFeature extends Feature<CrystalClusterConfiguration> 
                 break;
             }
             BlockState state = block.getState(level, random, cursor);
-            level.setBlock(cursor, state, 2);
+            this.safeSetBlock(level, cursor, state, Feature.isReplaceable(BlockTags.FEATURES_CANNOT_REPLACE));
             placed = true;
             cursor.move(up);
         }

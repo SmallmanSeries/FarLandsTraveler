@@ -3,6 +3,7 @@ package com.smallmanseries.farlandstraveler.common.worldgen.features;
 import com.mojang.serialization.Codec;
 import com.smallmanseries.farlandstraveler.common.worldgen.features.configurations.SpikeConfiguration;
 import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
@@ -82,7 +83,7 @@ public class SpikeFeature extends Feature<SpikeConfiguration> {
         if (!config.canReplace().test(level, pos)) {
             return false;
         }
-        level.setBlock(pos, config.state().getState(level, random, pos), 2);
+        this.safeSetBlock(level, pos, config.state().getState(level, random, pos), Feature.isReplaceable(BlockTags.FEATURES_CANNOT_REPLACE));
         return true;
     }
 }

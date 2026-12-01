@@ -3,6 +3,7 @@ package com.smallmanseries.farlandstraveler.common.worldgen.features;
 import com.mojang.serialization.Codec;
 import com.smallmanseries.farlandstraveler.common.worldgen.features.configurations.AncientPillarConfiguration;
 import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
@@ -58,7 +59,7 @@ public class AncientPillarFeature extends Feature<AncientPillarConfiguration> {
                     } else {
                         state = config.body().getState(level, random, pos);
                     }
-                    level.setBlock(pos, state, 2);
+                    this.safeSetBlock(level, pos, state, Feature.isReplaceable(BlockTags.FEATURES_CANNOT_REPLACE));
                 }
             }
         }
